@@ -3,11 +3,11 @@ title: I pitched teaching debounce to stop waiting
 description: I kept hand-rolling the same "save soon, but not constantly" logic because I'm afraid of losing data, so I'm pitching a maxWait for debounce in swift-async-algorithms.
 date: 2026-12-01
 tags: [swift, ios, open-source, concurrency]
-cover: ./images/debounce-max-wait-demo.png
+cover: ./images/testdrive-debounce-throttle-max-wait-lanes.png
 coverAlt: "A test app with a timeline lane for each of tap input, debounce, throttle, debounce plus max wait, and switch to latest, showing which taps each one emitted"
 ---
 
-![A test app with a timeline lane for each of tap input, debounce, throttle, debounce plus max wait, and switch to latest, showing which taps each one emitted](./images/debounce-max-wait-demo.png)
+![A test app with a timeline lane for each of tap input, debounce, throttle, debounce plus max wait, and switch to latest, showing which taps each one emitted](./images/testdrive-debounce-throttle-max-wait-lanes.png)
 
 One of the things I try to avoid the most is losing my users' data. So every time something changes in one of my apps, a little voice says *save it now, save it now, save it now.*
 
@@ -27,7 +27,7 @@ The real case is the link preview cache in my (hopefully) upcoming Wishlists app
 
 I'm very familiar with debounce, but throttle never really clicked for me. I learn best with visuals, so I built a little test app to actually *see* it. You tap a button and each operator reacts to the same taps on its own timeline. Filled dots got through, hollow dots were ignored.
 
-![TestDrive showing five taps: debounce emits once at the end, while throttle emits three of the five immediately and never flushes the two it skipped](./images/debounce-throttle-demo.png)
+![TestDrive showing five taps: debounce emits once at the end, while throttle emits three of the five immediately and never flushes the two it skipped](./images/testdrive-debounce-vs-throttle-five-taps.png)
 
 This is where I went "huh." Throttle fires right away, but it never goes back for the taps it skipped, while debounce just waits and emits once at the very end. I wanted a bit of both: don't fire on the first tap, flush every so often while taps keep coming, and flush once more when they stop.
 
