@@ -48,12 +48,13 @@ The latest value comes out after the quiet period, or `maxWait` after the first 
 - Issue: [apple/swift-async-algorithms#488](https://github.com/apple/swift-async-algorithms/issues/488)
 - Pull request: [apple/swift-async-algorithms#489](https://github.com/apple/swift-async-algorithms/pull/489)
 - Proposal: [`Evolution/0019-debounce-max-wait.md`](https://github.com/Rspoon3/swift-async-algorithms/blob/debounce-max-wait/Evolution/0019-debounce-max-wait.md)
+- Pitch on the Swift Forums: [Pitch: swift-async-algorithms debounce(for:maxWait:)](https://forums.swift.org/t/pitch-swift-async-algorithms-debounce-for/91293)
 
 I'm not the first to run into this. People have hit [debounce never yielding](https://github.com/apple/swift-async-algorithms/issues/260) and [throttle not emitting the latest element](https://github.com/apple/swift-async-algorithms/issues/266) before.
 
 ## Now we wait
 
-So I made a pitch for swift-async-algorithms, and I'm writing it up for the [Evolution category of the Swift Forums](https://forums.swift.org/c/evolution/18) too. It'll be fun to see where it goes.
+So I made a pitch for swift-async-algorithms, and I [posted it to the Swift Forums](https://forums.swift.org/t/pitch-swift-async-algorithms-debounce-for/91293) too. It'll be fun to see where it goes.
 
 In the meantime, Wishlists already runs on my fork, so it's getting tested for real. If it gets reviewed and merged, everybody's apps get a little safer. And the elevator finally leaves.
 
