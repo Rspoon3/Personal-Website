@@ -1,0 +1,62 @@
+---
+import AppHead from "../../components/AppHead.astro";
+import Header from "../../components/Header.astro";
+import HeroSection from "../../components/HeroSection.astro";
+import IconGrid from "../../components/IconGrid.astro";
+import LandingPageFooter from "../../components/LandingPageFooter.astro";
+
+import heroImage from "../../images/nutrition-injection/heroImage.png";
+import appIcon from "../../images/nutrition-injection/appIcon.png";
+import downloadOnAppStoreBlack from "../../images/misc/download-on-app-store-black.svg";
+import apps from "../../json/apps.json";
+
+const nutritionInjection = apps.find((app) => app.title === "Nutrition Injection");
+const appId = nutritionInjection.appId;
+const appLink = appId ? `https://apps.apple.com/us/app/id${appId}` : null;
+
+const iconGridItems = [
+  {
+    icon: "bi:fire",
+    title: "Calories & Macros on the Menu",
+    description:
+      "See estimated calories, protein, carbs and fat beside every item on a restaurant's menu in Safari.",
+  },
+  {
+    icon: "bi:list-nested",
+    title: "Ingredient Breakdowns",
+    description:
+      "Tap an estimate to see an ingredient breakdown that adds up to the total.",
+  },
+  {
+    icon: "bi:exclamation-triangle-fill",
+    title: "Allergen Notes",
+    description:
+      "Choose the allergens you care about and items that mention them get a note.",
+  },
+];
+
+---
+
+<html lang="en">
+  <AppHead title="Nutrition Injection" appId={appId} />
+  <body class="text-white" style="background-color: #14181a;">
+    <Header
+      title="Nutrition Injection"
+      appIcon={appIcon}
+      appLink={appLink}
+      detailsPageLink="/nutrition-injection"
+    />
+    <HeroSection
+      heroImage={heroImage}
+      appIcon={appIcon}
+      title="Nutrition Injection"
+      tagline="Calories & macros on any menu."
+      appLink={appLink}
+      downloadButton={downloadOnAppStoreBlack}
+    />
+    <IconGrid items={iconGridItems} />
+
+
+    <LandingPageFooter bgColor="#0a0d0e" />
+  </body>
+</html>

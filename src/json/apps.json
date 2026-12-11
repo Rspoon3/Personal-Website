@@ -1,5 +1,15 @@
 [
   {
+    "title": "Nutrition Injection",
+    "tagline": "Calories & macros on any menu.",
+    "icon": "/images/nutrition-injection/appIcon.png",
+    "slug": "/nutrition-injection",
+    "appId": "6834643998",
+    "heroImage": "../images/nutrition-injection/device_promo_banner.png",
+    "shortDescription": "A Safari extension that shows estimated calories, protein, carbs and fat beside every item on a restaurant's menu. Tap one for an ingredient breakdown.",
+    "description": "Nutrition Injection is a Safari extension that adds estimated calories, protein, carbs and fat right beside the items on restaurant menus, so you don't have to leave the page, open another app or guess. Open a menu in Safari and estimates appear next to each item as you scroll and on the item's detail page; tap one to see an ingredient breakdown that adds up to the total. Choose the allergens you care about and menu items that mention them get a possible-allergens note. The numbers are AI-generated estimates from the menu's own text, not provided by the restaurant, so they can be off. No account, no ads and no tracking: allergen choices stay on your device, and only the menu item's text is sent to make an estimate. Free to download with a 3-day free trial; estimates need a weekly or yearly subscription."
+  },
+  {
     "title": "Sync Stairs",
     "tagline": "Real-time stair climbing metrics.",
     "icon": "/images/sync-stairs/appIcon.png",
