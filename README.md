@@ -1,5 +1,11 @@
 # Personal Website
 
+## Homepage designs
+
+Run `npm run dev` and visit [the comparison gallery](http://localhost:4321/designs/). Choose a design, then use the arrows to switch designs or the phone button to try a 390px viewport. Clicking the design name returns to its homepage after following a link. The expand button opens the standalone design.
+
+The previews live under `src/pages/designs/`. They use the existing blog and app data and leave the current homepage at `/` unchanged. The gallery thumbnails in `public/designs/` are static captures at 1440 × 960 and 390 × 844, with the desktop captures scaled to 1080 × 720. [Artwork notes](src/images/designs/README.md) cover the Scenic Route illustration.
+
 ## Blog
 
 Posts are plain markdown files in `src/content/blog/`. The file name becomes the URL (`my-post.md` → `/blog/my-post`).

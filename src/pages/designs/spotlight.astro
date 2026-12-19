@@ -1,0 +1,200 @@
+---
+import "@fontsource-variable/space-grotesk";
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Page from "../../components/designs/Page.astro";
+import AppIcon from "../../components/designs/AppIcon.astro";
+import AllApps from "../../components/designs/AllApps.astro";
+import Latest from "../../components/designs/Latest.astro";
+import About from "../../components/designs/About.astro";
+import Footer from "../../components/designs/Footer.astro";
+import { project, email } from "../../components/designs/portfolio";
+import photo from "../../images/photo-ranker/heroImage.png";
+import fit from "../../images/fit-card/heroImage.png";
+import spin from "../../images/sync-spin/framedActive.png";
+import hot from "../../images/hot-takes/heroImage.png";
+
+const features = [
+  { app: project("Photo Ranker"), phone: photo, hue: 257, type: "Photography", copy: "Find your best shot. Compare two photos at a time and let Photo Ranker sort the whole collection." },
+  { app: project("Fit Card"), phone: fit, hue: 319, type: "Fitness", copy: "Turn a workout from Apple Health into a card you can share. Choose your stats, colors, and background." },
+  { app: project("Sync Spin"), phone: spin, hue: 210, type: "Indoor cycling", copy: "See your cadence, speed, and resistance as you ride your Echelon bike. Compare rides when you finish." },
+  { app: project("Hot Takes"), phone: hot, hue: 10, type: "Games", copy: "Overrated or underrated? Swipe through movies, music, and food to find out what kind of critic you are." },
+];
+---
+<Page theme="spotlight" title="Spotlight">
+  <header>
+    <div class="wrap">
+      <a href="#top" class="brand">
+        <span class="monogram">rw</span>
+        <div>Richard Witherspoon<small>iOS developer & engineering manager</small></div>
+      </a>
+      <nav aria-label="Main">
+        <a href="#apps">Apps</a><a href="#writing">Writing</a><a href="#about">About</a>
+        <a class="contact" href={email} aria-label="Email Richard"><Icon name="bi:envelope" /></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section aria-label="Featured apps" aria-roledescription="carousel" id="apps">
+      <div aria-live="polite" aria-atomic="true">
+        {features.map(({ app, phone, hue, type, copy }, index) => (
+          <article hidden={index !== 0} style={`--hue:${hue}`}>
+            <div class="wrap stage">
+              <div class="copy">
+                <p class="eyebrow"><Icon name="bi:stars" /> Featured app <span>/</span> {type}</p>
+                <h1>{app.title}</h1>
+                <p class="summary">{copy}</p>
+                <a href={app.slug} class="primary">Explore app <Icon name="bi:arrow-right" /></a>
+              </div>
+              <div class="art" aria-hidden="true">
+                <div class="orbit"></div>
+                <div class="orbit outer"></div>
+                <Image src={phone} alt="" width={620} loading="eager" />
+                <div class="badge"><AppIcon app={app} /></div>
+                <Icon name="bi:star-fill" />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="wrap arrows">
+        <button aria-label="Previous app" data-step="-1"><Icon name="bi:arrow-left" /></button>
+        <span><b>01</b> / 0{features.length}</span>
+        <button aria-label="Next app" data-step="1"><Icon name="bi:arrow-right" /></button>
+      </div>
+      <div class="wrap dock">
+        <div class="choices">
+          {features.map(({ app }, i) => (
+            <button aria-pressed={i === 0 ? "true" : "false"} aria-label={`Show ${app.title}`}>
+              <AppIcon app={app} /><span>{app.title}</span>
+            </button>
+          ))}
+        </div>
+        <AllApps />
+      </div>
+    </section>
+    <Latest />
+    <section id="about" class="wrap section"><About /></section>
+  </main>
+  <Footer />
+</Page>
+
+<script>
+  const slides = document.querySelectorAll<HTMLElement>("#apps article");
+  const choices = document.querySelectorAll<HTMLButtonElement>(".choices button");
+  let current = 0;
+  function show(index: number) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.hidden = current !== i);
+    choices.forEach((button, i) => button.setAttribute("aria-pressed", String(current === i)));
+    document.querySelector(".arrows b")!.textContent = String(current + 1).padStart(2, "0");
+  }
+  choices.forEach((button, i) => button.addEventListener("click", () => show(i)));
+  document.querySelectorAll<HTMLButtonElement>("[data-step]").forEach(button => {
+    button.addEventListener("click", () => show(current + Number(button.dataset.step)));
+  });
+</script>
+
+<style>
+  :global(html.spotlight) {
+    color-scheme: dark; --paper: #0c0c13; --ink: #fafaff; --muted: #aaa9be; --accent: #c5b3ff;
+    --display: "Space Grotesk Variable", system-ui, sans-serif; --width: 1180px;
+  }
+  header { position: sticky; z-index: 5; top: 0; background: #0c0c13ef; backdrop-filter: blur(18px); border-bottom: 1px solid var(--rule); }
+  header .wrap, .brand, nav, .eyebrow, .primary, .arrows, .dock, .choices, .choices button { display: flex; align-items: center; }
+  header .wrap, .dock { justify-content: space-between; }
+  header .wrap { height: 90px; }
+  .brand { gap: 14px; font-size: 1.18rem; font-weight: 680; letter-spacing: -.025em; line-height: 1.25; }
+  .monogram { font: 700 2.1rem var(--display); letter-spacing: -.13em; color: var(--accent); padding: 0 5px 6px 0; }
+  small { display: block; font-size: .81rem; font-weight: 450; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+  nav { gap: 36px; font-weight: 550; }
+  nav a:hover { color: var(--accent); }
+  .contact, .arrows button { display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px; border: 1px solid #ffffff40; font-size: 18px; }
+  .contact:hover, .arrows button:hover { background: #ffffff14; }
+  article {
+    overflow: hidden; position: relative; isolation: isolate;
+    --glow: hsl(var(--hue) 88% 61%);
+    --shine: hsl(calc(var(--hue) + 57) 97% 69%);
+    --light: hsl(var(--hue) 95% 83%);
+  }
+  article::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(ellipse 42% 72% at 75% 43%, color-mix(in srgb, var(--glow) 35%, transparent), transparent);
+  }
+  .stage { display: grid; grid-template-columns: 53% 47%; min-height: clamp(540px, 43vw, 640px); align-items: center; }
+  .copy { padding-block: 55px 112px; position: relative; z-index: 1; }
+  .eyebrow { gap: 12px; color: var(--light); letter-spacing: .12em; }
+  .eyebrow :global(svg) { font-size: 22px; }
+  .eyebrow span { opacity: .5; }
+  h1 { font-size: clamp(4rem, 6.55vw, 6rem); letter-spacing: -.062em; line-height: 1.05; margin: 22px 0; }
+  .summary { color: #c2c1ce; font-size: clamp(1.07rem, 1.5vw, 1.33rem); line-height: 1.55; max-width: 465px; text-wrap: pretty; }
+  .primary { width: fit-content; gap: 22px; border-radius: 40px; font-weight: 680; color: #12121b; background: var(--light); padding: 16px 25px; margin-top: 30px; }
+  .primary:hover { background: white; }
+  .art {
+    display: grid; place-items: center; position: relative; width: 100%; aspect-ratio: 1;
+    background: radial-gradient(ellipse 52% 48%, var(--shine), transparent 80%),
+      radial-gradient(ellipse 61% 58%, var(--glow), transparent 80%);
+  }
+  .art img {
+    position: absolute; width: 44%; max-width: 246px; transform: rotate(12deg);
+    filter: drop-shadow(15px 25px 24px #0007); animation: arrive .48s ease-out;
+  }
+  @keyframes arrive { from { transform: translateY(24px) rotate(8deg); opacity: .3; } }
+  .badge { position: absolute; --icon-size: clamp(70px, 7.6vw, 115px); left: 9%; top: 58%; transform: rotate(-13deg); filter: drop-shadow(6px 18px 12px #08021a66); }
+  .orbit {
+    position: absolute; width: 110%; aspect-ratio: 1.8; border-radius: 50%; transform: rotate(-34deg);
+    border: 1px solid var(--light); box-shadow: 0 0 12px var(--glow), inset 0 0 14px var(--glow);
+    mask-image: linear-gradient(20deg, #0002, black 35%, #0006 80%, transparent);
+  }
+  .orbit.outer { width: 136%; transform: rotate(-34deg); opacity: .45; }
+  .art::before, .art::after {
+    content: ""; position: absolute; width: 12px; height: 12px; background: #fff;
+    border-radius: 50%; left: 15%; top: 26%; box-shadow: 0 0 14px 4px var(--light);
+  }
+  .art::after { left: 89%; top: 63%; width: 6px; height: 6px; }
+  .art > :global(svg) { position: absolute; top: 14%; right: 11%; color: var(--light); font-size: 24px; transform: rotate(16deg); }
+  .arrows { height: 106px; margin-top: -106px; position: relative; gap: 18px; }
+  .arrows span { font: 500 .86rem var(--display); letter-spacing: .08em; color: var(--muted); white-space: pre; }
+  .arrows b { color: white; }
+  .dock { border-block: 1px solid var(--rule); padding: 22px 0; gap: 10px; }
+  .choices { gap: clamp(5px, 2vw, 32px); }
+  .choices button { color: var(--muted); font-weight: 600; gap: 13px; padding: 10px 18px 10px 10px; border-radius: 18px; --icon-size: 46px; border: 1px solid transparent; }
+  .choices button:is(:hover, [aria-pressed=true]) { color: white; background: #ffffff0c; }
+  .choices [aria-pressed=true] { border-color: #ffffff45; }
+  @media (max-width: 980px) {
+    .choices button { --icon-size: 34px; gap: 9px; font-size: .88rem; padding: 8px; }
+    .choices { gap: 6px; }
+    .stage { min-height: 490px; }
+    .copy { padding-right: 18px; }
+    .summary { font-size: 1rem; }
+    h1 { font-size: 6.5vw; }
+  }
+  @media (max-width: 800px) {
+    .choices span, small { display: none; }
+    nav { gap: 19px; font-size: .9rem; }
+    header .wrap { height: 68px; }
+    .brand { font-size: 1rem; gap: 10px; }
+    .eyebrow { font-size: .65rem; gap: 7px; }
+    .arrows { height: 87px; margin-top: -87px; }
+  }
+  @media (max-width: 665px) {
+    .brand { max-width: 119px; font-size: .93rem; }
+    .monogram { display: none; }
+    .contact { width: 38px; height: 38px; }
+    .stage { display: flex; flex-direction: column; padding-bottom: 56px; }
+    .copy { padding: 28px 0 0; width: 100%; }
+    .summary { max-width: 440px; min-height: 4.5em; line-height: 1.45; }
+    h1 { font-size: 12.5vw; margin: 12px 0; }
+    .primary { padding: 11px 19px; font-size: .92rem; margin-top: 18px; }
+    .art { width: min(72vw, 305px); margin: 4px 0 8px 6%; }
+    .badge { --icon-size: 18vw; left: 6%; }
+    .arrows { justify-content: center; height: 72px; margin-top: -72px; }
+    .dock { padding: 14px 0; }
+    .choices { gap: 2px; }
+    .choices button { --icon-size: clamp(28px, 9.5vw, 47px); padding: 6px; border-radius: 14px; }
+  }
+  @media (max-width: 370px) {
+    nav { gap: 12px; font-size: .83rem; }
+    .brand { max-width: 97px; font-size: .86rem; }
+  }
+</style>

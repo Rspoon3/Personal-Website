@@ -1,0 +1,55 @@
+/* Only loaded on the design previews. */
+:root {
+  --paper: #fff;
+  --ink: #1b1d23;
+  --muted: #5d636f;
+  --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+  --accent: var(--ink);
+  --display: "DM Sans Variable", system-ui, sans-serif;
+  --radius: 15px;
+  --width: 1160px;
+  --gutter: clamp(20px, 5vw, 80px);
+  font: 16px/1.5 "DM Sans Variable", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-padding-top: 90px;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, figure, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance; }
+h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 600; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button, select, summary { cursor: pointer; }
+button { background: none; border: 0; padding: 0; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+svg[data-icon] { flex-shrink: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip {
+  position: fixed; z-index: 20; top: 8px; left: 8px;
+  transform: translateY(-160%); padding: 10px; background: var(--paper);
+}
+.skip:focus { transform: none; }
+.wrap { width: min(var(--width), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.section { padding-block: clamp(38px, 5vw, 72px); }
+.section + .section { border-top: 1px solid var(--rule); }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; }
+.jump { display: inline-flex; align-items: center; gap: .55em; min-height: 40px; flex-shrink: 0; font-size: .94rem; color: var(--accent); font-weight: 650; }
+.jump:hover, .inline-link { text-decoration: underline; text-underline-offset: 4px; }
+.jump svg { transition: transform .2s; }
+.jump:hover svg { transform: translateX(3px); }
+.eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 540px) {
+  .heading { margin-bottom: 18px; }
+  .jump { font-size: .84rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

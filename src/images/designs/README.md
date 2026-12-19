@@ -1,0 +1,9 @@
+# Scenic Route artwork
+
+The built-in image generation tool produced the White Mountains illustration for the Scenic Route homepage. The [WebP asset](white-mountains.webp) is a 2172 × 724 conversion of the original PNG. The heading and introduction are HTML.
+
+## Generation prompt
+
+```text
+Use case: illustration-story. Create a beautiful, exceptionally wide full-bleed panoramic horizontal illustration for the background of a personal website hero, aspect ratio 3:1, 3072 x 1024. Original mid-century American national parks travel poster, silkscreen printed on warm ivory paper, subtle grain, confident art-directed flat shapes and sweeping silhouettes. The White Mountains in New Hampshire, forested blue-green ridges fading into the distance, golden late afternoon sun disk, dark spruce trees, a winding asphalt road curving away to the right towards the mountains. One small but distinct rider with a burnt orange jacket and helmet on a black sport touring motorcycle viewed from behind riding away on the RIGHT side of the scene, at x=76% y=72%. The scene is on the RIGHT half and the very bottom. Keep the entire LEFT 48 percent from the top to 83% of the height COMPLETELY BLANK warm cream paper #fbf7ec to allow a dark headline to be overlaid later. No clouds or details at all there. The trees and hills sweep up from the very bottom left across the base to become tall at the right edge, naturally framing that big empty sky on the left. The right half is detailed and gorgeous. A few long windblown creamy clouds near the peaks on right. Limited palette of deep pine greens, desaturated sage and teal blue mountains, warm pale buttery ivory sky, amber orange sun and orange light on ferns. Crisp graphic shapes, textured print, elegant outdoorsy editorial illustration. No words, no letters, no logo, no borders, no typography, no mockup, no text, no website elements.
+```

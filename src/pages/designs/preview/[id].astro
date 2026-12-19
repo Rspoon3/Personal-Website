@@ -1,0 +1,83 @@
+---
+import { Icon } from "astro-icon/components";
+import Page from "../../../components/designs/Page.astro";
+import { concepts } from "../../../components/designs/concepts";
+
+export function getStaticPaths() {
+  return concepts.map(({ id }, index) => ({ params: { id }, props: { index } }));
+}
+const { index } = Astro.props;
+const { id, name } = concepts[index];
+const url = `/designs/${id}/`;
+const previous = concepts.at(index - 1)!;
+const next = concepts[(index + 1) % concepts.length];
+---
+<Page title={`Preview · ${name}`} theme="preview">
+  <header>
+    <a class="gallery" data-gallery href="/designs/" aria-label="All designs"><Icon name="bi:grid" /><span>All designs</span></a>
+    <nav aria-label="Switch designs">
+      <a data-gallery aria-label={`Previous design, ${previous.name}`} href={`/designs/preview/${previous.id}/`}><Icon name="bi:chevron-left" /></a>
+      <a class="name" href={url} target="concept" title="Return to the design’s homepage">0{index + 1} · {name}</a>
+      <a data-gallery aria-label={`Next design, ${next.name}`} href={`/designs/preview/${next.id}/`}><Icon name="bi:chevron-right" /></a>
+    </nav>
+    <div class="actions">
+      <button aria-label="Mobile preview" title="Mobile preview" aria-pressed="false"><Icon name="bi:phone" /></button>
+      <a href={url} title="Open full page" aria-label="Open full page"><Icon name="bi:arrows-fullscreen" /></a>
+    </div>
+  </header>
+  <main id="main">
+    <iframe title={name} name="concept" src={url}></iframe>
+  </main>
+</Page>
+<script>
+  const frame = document.querySelector("iframe")!;
+  const toggle = document.querySelector("button")!;
+  const galleryLinks = document.querySelectorAll<HTMLAnchorElement>("[data-gallery]");
+  function renderSize(mobile: boolean) {
+    toggle.setAttribute("aria-pressed", String(mobile));
+    frame.classList.toggle("mobile", mobile);
+    galleryLinks.forEach(link => link.search = mobile ? "mobile" : "");
+    history.replaceState(null, "", mobile ? "?mobile" : location.pathname);
+  }
+  renderSize(new URLSearchParams(location.search).has("mobile"));
+  toggle.addEventListener("click", () => renderSize(!frame.classList.contains("mobile")));
+
+  // External projects can disallow embedding in an iframe.
+  function prepareLinks() {
+    frame.contentDocument?.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach(link => {
+      if (link.origin !== location.origin) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+    });
+  }
+  frame.addEventListener("load", prepareLinks);
+  prepareLinks();
+</script>
+
+<style>
+  :global(html.preview) { --paper: #eceef1; }
+  header {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    height: 56px; background: white; border-bottom: 1px solid #dfe0e4; padding-inline: 18px;
+    font-size: .91rem; font-weight: 600;
+  }
+  nav, .actions, a, button { display: flex; align-items: center; }
+  a, button { justify-content: center; height: 38px; min-width: 38px; border-radius: 8px; }
+  .gallery { gap: 9px; justify-self: start; padding-inline: 10px; }
+  nav a { font-size: .88rem; }
+  .name { min-width: 168px; }
+  .actions { justify-self: end; gap: 9px; font-size: 1.1rem; }
+  a:hover, button:hover { background: var(--paper); }
+  button[aria-pressed="true"] { background: var(--ink); color: white; }
+  main { height: calc(100dvh - 56px); display: grid; place-items: center; }
+  iframe { width: 100%; height: 100%; border: 0; background: white; }
+  @media (min-width: 601px) {
+    .mobile { width: 390px; height: min(844px, 100% - 40px); border-radius: 20px; box-shadow: 0 6px 28px #171b231a, 0 0 0 5px var(--ink); }
+  }
+  @media (max-width: 600px) {
+    header { padding-inline: 3px; }
+    button, .gallery span { display: none; }
+    .name { min-width: 0; width: 145px; }
+  }
+</style>
