@@ -1,0 +1,30 @@
+---
+import AppLanding from "../../layouts/AppLanding.astro";
+import heroImage from "../../images/cinematic/Cinematic_iPhone11_4.png";
+import appIcon from "../../images/cinematic/AppIcon_512.png";
+
+const features = [
+  {
+    icon: "bi:film",
+    title: "Movie discovery",
+    description: "Browse films playing in theaters, upcoming releases and top-rated movies.",
+  },
+  {
+    icon: "bi:search",
+    title: "Movie details",
+    description: "Look up a film to see its synopsis, runtime, release date and ratings.",
+  },
+  {
+    icon: "bi:collection-play",
+    title: "Personal collections",
+    description: "Save favorite films in collections and browse them by poster on iPhone or iPad.",
+  },
+];
+---
+
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#f1c5b9"
+/>

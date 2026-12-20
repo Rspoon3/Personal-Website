@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import { projects } from "../../lib/portfolio";
 import { Image } from "astro:assets";
+import SoldBadge from "../SoldBadge.astro";
 ---
 <div data-directory>
   <div class="heading">
@@ -21,7 +22,7 @@ import { Image } from "astro:assets";
             sizes="(max-width: 600px) 90vw, (max-width: 970px) 44vw, (max-width: 1310px) 21vw, 273px"
           />
           <div>
-            <h3>{app.title}</h3>
+            <h3>{app.title}{app.sold && <>{" "}<SoldBadge /></>}</h3>
             <p>{app.label}</p>
           </div>
         </a>

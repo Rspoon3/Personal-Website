@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import badge from "../images/misc/download-on-app-store-black.svg";
+import SoldBadge from "./SoldBadge.astro";
 
 interface Props {
   title: string;
@@ -10,25 +11,31 @@ interface Props {
   heroImage: ImageMetadata;
   tint: string;
   appLink: string | null;
+  sold?: boolean;
+  sourceUrl?: string;
   offerCodesLink?: string;
 }
 
-const { title, tagline, appIcon, heroImage, tint, appLink, offerCodesLink } = Astro.props;
+const { title, tagline, appIcon, heroImage, tint, appLink, offerCodesLink, sold, sourceUrl } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="app-title">
   <div class="copy">
     <Image class="app-icon" src={appIcon} width={180} alt="" loading="eager" />
-    <h1 id="app-title">{title}</h1>
+    <div class="title">
+      <h1 id="app-title">{title}</h1>
+      {sold && <SoldBadge />}
+    </div>
     <p>{tagline}</p>
-    <div class="actions">
+    {(appLink || sourceUrl || offerCodesLink) && <div class="actions">
       {appLink && (
         <a class="download" href={appLink}>
           <Image src={badge} alt="Download on the App Store" loading="eager" />
         </a>
       )}
       {offerCodesLink && <a class="jump" href={offerCodesLink}>Offer codes <Icon name="bi:arrow-right" /></a>}
-    </div>
+      {sourceUrl && <a class="jump" href={sourceUrl}><Icon name="bi:github" /> View on GitHub <Icon name="bi:arrow-up-right" /></a>}
+    </div>}
   </div>
   <div class="art" style={{ "--tint": tint }}>
     <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -49,9 +56,10 @@ const { title, tagline, appIcon, heroImage, tint, appLink, offerCodesLink } = As
     width: clamp(64px, 6vw, 88px); border-radius: 23%; background: white;
     box-shadow: 0 0 0 1px #241d1212, 0 4px 8px #211b120d;
   }
+  .title { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-block: 24px 18px; }
   h1 {
     font-size: clamp(3.6rem, 6.1vw, 5.8rem); font-weight: 500; line-height: .96;
-    letter-spacing: -.06em; margin-block: 24px 18px;
+    letter-spacing: -.06em;
   }
   p { font: clamp(1.3rem, 1.95vw, 1.8rem)/1.32 Georgia, serif; color: #46423e; text-wrap: pretty; }
   .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
@@ -72,7 +80,8 @@ const { title, tagline, appIcon, heroImage, tint, appLink, offerCodesLink } = As
   @media (max-width: 780px) {
     .hero { grid-template-columns: 1fr; gap: 25px; }
     .copy { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
-    h1 { margin: 0; font-size: clamp(2.2rem, 10vw, 3.5rem); }
+    .title { margin: 0; gap: 6px 12px; }
+    h1 { font-size: clamp(2.2rem, 10vw, 3.5rem); }
     .app-icon { width: clamp(52px, 14vw, 72px); }
     p, .actions { grid-column: 1 / -1; }
     .actions { margin-top: 4px; gap: 10px 17px; }

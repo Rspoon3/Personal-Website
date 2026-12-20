@@ -13,18 +13,20 @@ interface Props {
   features: ComponentProps<typeof IconGrid>["items"];
   tint: string;
   offerCodesLink?: string;
+  showPrivacyPolicy?: boolean;
 }
 
-const { appIcon, heroImage, features, tint, offerCodesLink } = Astro.props;
+const { appIcon, heroImage, features, tint, offerCodesLink, showPrivacyPolicy = true } = Astro.props;
 const slug = Astro.url.pathname.replace(/\/$/, "");
 const app = apps.find(item => item.slug === slug);
 if (!app) throw new Error(`Missing app in apps.json for ${slug}`);
-const appLink = app.appId ? `https://apps.apple.com/us/app/id${app.appId}` : null;
+const appId = app.sold ? null : app.appId;
+const appLink = appId ? `https://apps.apple.com/us/app/id${appId}` : null;
 ---
 <Layout title={app.title} description={app.shortDescription}>
   <Fragment slot="head">
     <link rel="canonical" href={new URL(slug, Astro.site)} />
-    {app.appId && <meta name="apple-itunes-app" content={`app-id=${app.appId}`} />}
+    {appId && <meta name="apple-itunes-app" content={`app-id=${appId}`} />}
   </Fragment>
 
   <Masthead apps />
@@ -36,12 +38,14 @@ const appLink = app.appId ? `https://apps.apple.com/us/app/id${app.appId}` : nul
       heroImage={heroImage}
       tint={tint}
       appLink={appLink}
+      sold={app.sold}
+      sourceUrl={app.sourceUrl}
       offerCodesLink={offerCodesLink}
     />
     <section class="features" aria-labelledby="features-title">
       <div class="heading">
         <h2 id="features-title">Features</h2>
-        <a class="jump" href={`${slug}/privacy`}>Privacy policy</a>
+        {showPrivacyPolicy && <a class="jump" href={`${slug}/privacy`}>Privacy policy</a>}
       </div>
       <IconGrid items={features} />
     </section>

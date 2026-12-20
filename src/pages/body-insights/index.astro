@@ -1,0 +1,30 @@
+---
+import AppLanding from "../../layouts/AppLanding.astro";
+import heroImage from "../../images/body insights/iPhone_X_Screenshoot_1.png";
+import appIcon from "../../images/body insights/AppIcon_180.png";
+
+const features = [
+  {
+    icon: "bi:heart-pulse",
+    title: "Apple Health",
+    description: "Choose which measurements to share with Body Insights, from daily steps to active calories.",
+  },
+  {
+    icon: "bi:graph-up",
+    title: "Trends over time",
+    description: "Switch between weekly, monthly and yearly views to spot patterns in your charts.",
+  },
+  {
+    icon: "bi:star",
+    title: "Favorites and exports",
+    description: "With Premium, keep your most useful measurements close at hand and export your health data.",
+  },
+];
+---
+
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#c3dfef"
+/>
