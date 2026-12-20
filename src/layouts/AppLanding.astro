@@ -25,7 +25,7 @@ const appLink = appId ? `https://apps.apple.com/us/app/id${appId}` : null;
 ---
 <Layout title={app.title} description={app.shortDescription}>
   <Fragment slot="head">
-    <link rel="canonical" href={new URL(slug, Astro.site)} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     {appId && <meta name="apple-itunes-app" content={`app-id=${appId}`} />}
   </Fragment>
 
