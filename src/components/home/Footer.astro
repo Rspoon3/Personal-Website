@@ -1,8 +1,21 @@
 ---
 import { Icon } from "astro-icon/components";
+import { links } from "../../lib/portfolio";
+
+interface Props { showSocials?: boolean }
+const { showSocials = false } = Astro.props;
 ---
-<footer class="wrap">
+<footer class:list={["wrap", { "with-socials": showSocials }]}>
   <span>© {new Date().getFullYear()} Richard Witherspoon</span>
+  {showSocials && (
+    <nav aria-label="Social links">
+      {links.map(link => (
+        <a href={link.href} aria-label={link.label} title={link.label}>
+          <Icon name={`bi:${link.name}`} />
+        </a>
+      ))}
+    </nav>
+  )}
   <a href="#top">Back to top <Icon name="bi:arrow-up" /></a>
 </footer>
 <style>
@@ -13,4 +26,12 @@ import { Icon } from "astro-icon/components";
   }
   a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
   a:hover { text-decoration: underline; }
+  .with-socials { gap: 0; }
+  nav { display: flex; flex: 1; justify-content: space-evenly; }
+  nav a { justify-content: center; width: 44px; height: 44px; color: var(--accent); font-size: 20px; border-radius: 50%; }
+  nav a:hover { background: var(--rule); }
+  @media (max-width: 680px) {
+    .with-socials { flex-direction: column; gap: 12px; }
+    nav { width: 100%; max-width: 400px; }
+  }
 </style>
