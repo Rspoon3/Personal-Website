@@ -3,61 +3,47 @@ title: "Hot Takes Privacy Policy"
 layout: "../../layouts/MarkdownLayout.astro"
 ---
 
-# Privacy Policy
+# Hot Takes Privacy Policy
 
-**Hot Takes** is designed with your privacy in mind. The app ensures that your data remains private and secure. No personal user data is collected, stored, or shared with external parties beyond what is essential for subscription management and user-submitted content.
+Hot Takes uses [Supabase](https://supabase.com/privacy) for account access, profiles, shared game content, submissions and game history.
 
-## User-Submitted Content
+## Sign in and profiles
 
-**Hot Takes** allows users to submit content, including:
+Hot Takes can create a guest account with a unique ID before you sign in. Signing in with Apple can link this account and its activity to your Apple sign-in.
 
-- Custom categories
-- Custom cards
-- Optional category images
+Sign in with Apple can provide an account identifier, your name and the email address you choose to share, which may be an Apple relay address. Hot Takes uses this information to authenticate you and associate your activity with your account. Profile details can include a username, first and last name, birthday and profile photo. Uploaded profile photos have public URLs.
 
-This content is submitted explicitly by users and is stored to provide app functionality. We do not associate this submitted content with personal identifying information such as names, email addresses, or device identifiers.
+## Games and optional location
 
-## Information We Do Not Collect
+Hot Takes sends game results to the service to provide history and statistics. Records can include your user ID, category, cards played, individual votes and totals. With location permission, the app can include coordinates and a place name with a game result to analyze regional trends. You can decline location access or turn it off in device Settings. Changing the permission does not erase past submissions.
 
-The **Hot Takes** app does not collect, store, or share any personal information or usage data, such as:
+## Community submissions
 
-- Names
-- Email addresses
-- Usage analytics
-- Device identifiers
-- Any other identifiable data about you or your device
+Submitted categories, cards, text and images are linked to the submitting account. Moderators can review submissions, and approved content may be shown to other players. Avoid including private information in public submissions.
 
+## Purchases
 
-## Subscription Management
-
-For managing subscriptions, **Hot Takes** uses [RevenueCat](https://www.revenuecat.com). RevenueCat processes subscription transactions securely through Apple's App Store. RevenueCat does not collect user-identifiable information beyond what is strictly necessary to manage your subscription. This includes:
-
-- Subscription status (e.g., active or inactive)
-- Product identifiers associated with your subscription tier
-
-RevenueCat complies with all relevant privacy standards and does not sell or share your data.
-
-## Your Data Stays on Your Device
-
-All content, settings, and data created or used within the app are stored locally on your device. This means:
-
-- No external servers are used for processing or storing your app data.
-- Your data remains private and is inaccessible to anyone but you.
+Apple processes payments through the App Store. [RevenueCat](https://www.revenuecat.com/privacy) processes an app user identifier, product and transaction information, subscription status and technical details such as the app and operating system versions. This lets the app check and restore paid access. I don’t receive your payment card details.
 
 ## Consent
 
 By using the app, you consent to this privacy policy.
 
+## Contact
+
+For privacy questions or requests about your data, email [richardwitherspoon3@gmail.com](mailto:richardwitherspoon3@gmail.com). I receive your email address, message and any attachments you include. Email providers may retain these messages under their own policies.
+
 ## Business Transfers
 
 If **Hot Takes**, or substantially all of its assets, were acquired, subscription-related data might be one of the assets transferred to the new entity. You acknowledge that such transfers may occur, and any acquirer of **Hot Takes** will be bound by this privacy policy.
 
-## Privacy Policy for Children
+## Children’s privacy
 
-The app does not collect, store, or share any personal information, ensuring compliance with the Children's Online Privacy Protection Act (COPPA). If you are a parent or guardian and believe that your child has provided personal data while contacting me, please reach out, and I will take steps to remove it.
+If you are a parent or guardian concerned about information your child may have shared, contact me so I can investigate and help with removal.
 
 ## Privacy Policy Changes
 
 From time to time, this privacy policy may be updated to reflect changes in the app or legal requirements. Updates will be posted on this page, and the "Last Updated" date will be modified accordingly.
 
 - **September 25, 2025:** Initial Privacy Policy
+- **December 19, 2026:** Updated account, profile, location, gameplay and submission disclosures.

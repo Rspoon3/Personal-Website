@@ -27,7 +27,7 @@ const appLink = app.appId ? `https://apps.apple.com/us/app/id${app.appId}` : nul
     {app.appId && <meta name="apple-itunes-app" content={`app-id=${app.appId}`} />}
   </Fragment>
 
-  <Masthead />
+  <Masthead apps />
   <main id="main" class="wrap">
     <HeroSection
       title={app.title}

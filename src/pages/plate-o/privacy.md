@@ -3,60 +3,43 @@ title: "Plate-O Privacy Policy"
 layout: "../../layouts/MarkdownLayout.astro"
 ---
 
-# Privacy Policy
+# Plate-O Privacy Policy
 
-**Plate-O** is designed with your privacy in mind. The app ensures that your data remains private and secure. No user data is collected, stored, or shared with external parties beyond what is essential for subscription management.
+Plate-O stores trips, collected plates and your preferences on your device. If you share a trip or map, the recipient can see the information included in it.
 
-## Information We Do Not Collect
+## Location and maps
 
-The **Plate-O** app does not collect, store, or share any personal information or usage data, such as:
+With permission, Plate-O can record the start and end of a trip and where you found a plate. You can disable location access in Settings. The app uses Apple’s map services to display maps, look up place names and calculate routes. Those requests may send coordinates or route endpoints to Apple. See [Apple’s Maps privacy notice](https://www.apple.com/legal/privacy/data/en/maps/).
 
-- Names
-- Email addresses
-- Usage analytics
-- Any other identifiable or non-identifiable data about you or your device.
+## Referrals and notifications
 
-## Location Data (Optional)
+The referral service uses an app-specific CloudKit user identifier to check referral status and handle codes and rewards. It can receive a referral code when you redeem one. If you enable referral notifications, the service uses an Apple push notification token to deliver updates. You can disable notifications in Settings.
 
-Plate-O allows users to optionally store their current location when creating trips or tracking license plate locations. This data is stored securely on your device and is not shared with external parties.
+Feedback emails may include your CloudKit user identifier to help with support. Review the message before sending it.
 
-### Usage of Location Data
+## Purchases
 
-- **Trip Start and End Points**: Users can choose to save their start and end locations for trips.
-- **License Plate Locations**: Users can log the location where a license plate was collected.
-
-This location data is stored solely on your device for your reference. Plate-O does not transmit or share this data with any external service.
-
-## Subscription Management
-
-For managing subscriptions, **Plate-O** uses [RevenueCat](https://www.revenuecat.com). RevenueCat processes subscription transactions securely through Apple's App Store. RevenueCat does not collect user-identifiable information beyond what is strictly necessary to manage your subscription. This includes:
-
-- Subscription status (e.g., active or inactive)
-- Product identifiers associated with your subscription tier
-
-RevenueCat complies with all relevant privacy standards and does not sell or share your data.
-
-## Your Data Stays on Your Device
-
-All content, settings, and data created or used within the app are stored locally on your device. This means:
-
-- No external servers are used for processing or storing your app data.
-- Your data remains private and is inaccessible to anyone but you.
+Apple processes payments through the App Store. [RevenueCat](https://www.revenuecat.com/privacy) processes an app user identifier, product and transaction information, subscription status and technical details such as the app and operating system versions. This lets the app check and restore paid access. I don’t receive your payment card details.
 
 ## Consent
 
 By using the app, you consent to this privacy policy.
 
+## Contact
+
+For privacy questions or requests about your data, email [richardwitherspoon3@gmail.com](mailto:richardwitherspoon3@gmail.com). I receive your email address, message and any attachments you include. Email providers may retain these messages under their own policies.
+
 ## Business Transfers
 
 If **Plate-O**, or substantially all of its assets, were acquired, subscription-related data might be one of the assets transferred to the new entity. You acknowledge that such transfers may occur, and any acquirer of **Plate-O** will be bound by this privacy policy.
 
-## Privacy Policy for Children
+## Children’s privacy
 
-The app does not collect, store, or share any personal information, ensuring compliance with the Children's Online Privacy Protection Act (COPPA). If you are a parent or guardian and believe that your child has provided personal data while contacting me, please reach out, and I will take steps to remove it.
+If you are a parent or guardian concerned about information your child may have shared, contact me so I can investigate and help with removal.
 
 ## Privacy Policy Changes
 
 From time to time, this privacy policy may be updated to reflect changes in the app or legal requirements. Updates will be posted on this page, and the "Last Updated" date will be modified accordingly.
 
 - **December 8, 2024:** Initial Privacy Policy
+- **December 19, 2026:** Clarified map requests, referral identifiers, notifications and purchases.

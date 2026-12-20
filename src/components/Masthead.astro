@@ -4,6 +4,8 @@ import { email } from "../lib/portfolio";
 import "@fontsource-variable/dm-sans";
 import "../styles/journal.css";
 
+interface Props { apps?: boolean }
+const { apps = false } = Astro.props;
 const home = Astro.url.pathname === "/";
 const writing = Astro.url.pathname.startsWith("/blog");
 const Title = home ? "h1" : "p";
@@ -18,7 +20,7 @@ const Title = home ? "h1" : "p";
 </header>
 <nav class="wrap" aria-label="Main">
   <a href={home ? "#writing" : "/blog"} aria-current={writing ? "location" : undefined}>Writing</a>
-  <a href={home ? "#apps" : "/#apps"} aria-current={!home && !writing ? "location" : undefined}>Apps</a>
+  <a href={home ? "#apps" : "/#apps"} aria-current={apps ? "location" : undefined}>Apps</a>
   <a href={home ? "#about" : "/#about"}>About</a>
   <a href={email}>Contact <Icon name="bi:arrow-up-right" /></a>
   <a class="rss" href="/blog/rss.xml" aria-label="RSS feed"><Icon name="bi:rss-fill" /><span>RSS</span></a>
