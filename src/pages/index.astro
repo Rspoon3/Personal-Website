@@ -1,22 +1,92 @@
 ---
+import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
-import AboutMe from "../components/AboutMe.astro";
-import Accolades from "../components/Accolades.astro";
-import BlogSection from "../components/BlogSection.astro";
-import AppLotterySection from "../components/AppLotterySection.astro";
-import AppSection from "../components/AppSection.astro";
-import HomeFooter from "../components/HomeFooter.astro";
-import SupportSection from "../components/SupportSection.astro";
----
+import Masthead from "../components/Masthead.astro";
+import StoryArt from "../components/home/StoryArt.astro";
+import Directory from "../components/home/Directory.astro";
+import About from "../components/home/About.astro";
+import Footer from "../components/home/Footer.astro";
+import { getPosts, formatDate, readingTime } from "../lib/blog";
 
-<Layout title="Richard Witherspoon">
-  <main>
-    <AboutMe />
-    <SupportSection />
-    <Accolades />
-    <BlogSection />
-    <AppLotterySection />
-    <AppSection />
-    <HomeFooter />
+const [lead, ...recent] = await getPosts();
+---
+<Layout title="Richard Witherspoon III">
+  <Fragment slot="head">
+    <link rel="canonical" href={new URL("/", Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="Richard Witherspoon’s Blog" href="/blog/rss.xml" />
+  </Fragment>
+
+  <Masthead />
+  <main class="wrap" id="main">
+    <section id="writing">
+      {lead && (
+        <article id="blog">
+          <a href={`/blog/${lead.id}`}>
+            <div class="art"><StoryArt post={lead} /></div>
+            <div class="meta"><strong>Latest</strong> / {formatDate(lead.data.date)} / {readingTime(lead.body)}</div>
+            <h2>{lead.data.title}</h2>
+            <p>{lead.data.description}</p>
+            <span class="jump">Read story <Icon name="bi:arrow-right" /></span>
+          </a>
+        </article>
+      )}
+      <aside>
+        <div class="heading">
+          <h2>More writing</h2>
+          <a class="jump" href="/blog">All posts <Icon name="bi:arrow-right" /></a>
+        </div>
+        {recent.slice(0, 3).map(post => (
+          <a class="story" href={`/blog/${post.id}`}>
+            <div>
+              <time class="meta" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              <h3>{post.data.title}</h3>
+            </div>
+            <div class="thumb"><StoryArt post={post} /></div>
+          </a>
+        ))}
+        <a class="archive" href="/blog/#post-search-input"><Icon name="bi:search" /> Search the archive</a>
+      </aside>
+    </section>
+    <section id="apps" class="section">
+      <Directory />
+    </section>
+    <section class="section"><About /></section>
   </main>
+  <Footer />
 </Layout>
+
+<style>
+  .archive { display: flex; align-items: center; }
+  .story:hover, article a:hover h2 { color: var(--accent); }
+  #writing { padding-block: 38px; display: grid; grid-template-columns: 1.53fr 1fr; }
+  article { padding-right: clamp(28px, 3.1vw, 50px); }
+  .art { aspect-ratio: 2.2; }
+  article .meta { margin: 23px 0 11px; word-spacing: 3px; }
+  .meta strong { color: var(--accent); }
+  article h2 { font-size: clamp(2.8rem, 4.8vw, 4.7rem); line-height: 1; letter-spacing: -.05em; font-weight: 500; }
+  article p { font: 1.23rem/1.5 Georgia, serif; color: #46423e; margin-block: 13px 8px; text-wrap: pretty; }
+  aside { border-left: 1px solid var(--rule); padding-left: clamp(28px, 3.1vw, 50px); }
+  aside .heading { padding-bottom: 13px; border-bottom: 1px solid; margin: 0; }
+  aside h2 { font-size: 2rem; font-weight: 500; }
+  .story { display: grid; grid-template-columns: 1fr 25%; gap: 20px; align-items: center; padding-block: 24px; border-bottom: 1px solid var(--rule); }
+  h3 { font-size: clamp(1.38rem, 1.85vw, 1.78rem); font-weight: 550; letter-spacing: -.03em; text-wrap: pretty; }
+  .story h3 { margin-top: 6px; }
+  .thumb { aspect-ratio: 1; overflow: hidden; }
+  .archive { margin-top: 24px; width: fit-content; gap: 9px; font-size: .96rem; font-weight: 600; }
+  .archive:hover { text-decoration: underline; }
+  .section { border-top: 1px solid; padding-block: 38px 50px; }
+  .section h2 { font-weight: 500; }
+  @media (max-width: 970px) {
+    #writing { grid-template-columns: 1.28fr 1fr; }
+    .art { aspect-ratio: 1.8; }
+  }
+  @media (max-width: 780px) {
+    #writing { display: block; padding-block: 24px 32px; }
+    article { padding: 0 0 24px; }
+    article h2 { font-size: 10.1vw; }
+    article p { font-size: 1.08rem; }
+    article .meta { font-size: clamp(.6rem, 2.7vw, .7rem); margin-top: 18px; word-spacing: 0; }
+    aside { padding-left: 0; border: 0; }
+    .story { grid-template-columns: 1fr 86px; gap: 13px; padding-block: 18px; }
+  }
+</style>

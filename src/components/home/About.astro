@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import avatar from "../../images/home/avatar.png";
+import { links } from "../../lib/portfolio";
+---
+<div class="about">
+  <div id="about">
+    <div class="intro">
+      <Image src={avatar} width={144} alt="Richard Witherspoon" />
+      <h2>About me</h2>
+    </div>
+    <p>
+      I live in southern New Hampshire and work as an engineering manager and iOS developer at{" "}
+      <a href="https://fetch.com/">Fetch</a>.
+      I’ve been building apps for iPhone, iPad, Mac, and Apple Watch since 2017.
+      I studied electrical engineering and economics at RIT.
+    </p>
+    <p>
+      Outside of work I ride motorcycles, hike, work out, and spend time with my wife and our dog.
+    </p>
+    <div class="social">
+      {links.map(link => (
+        <a href={link.href} aria-label={link.label} title={link.label}><Icon name={`bi:${link.name}`} /></a>
+      ))}
+    </div>
+  </div>
+  <div>
+    <h3>Right to repair</h3>
+    <p>
+      I won the <a href="https://fulu.org">FULU Foundation’s</a> $20,000 bounty
+      for restoring the connection between Echelon fitness equipment and third-party apps like <a href="/sync-spin">Sync Spin</a>.
+    </p>
+    <div class="press">
+      <a href="https://www.404media.co/developer-unlocks-newly-enshittified-echelon-exercise-bikes-but-cant-legally-release-his-software/">404 Media <Icon name="bi:arrow-up-right" /></a>
+      <a href="https://www.youtube.com/watch?v=2zayHD4kfcA">Announcement <Icon name="bi:play-circle" /></a>
+      <a href="https://www.youtube.com/watch?v=chPzslZKBhI">Follow-up <Icon name="bi:play-circle" /></a>
+      <a href="https://www.youtube.com/watch?v=66j9dsPhAjE">Interview <Icon name="bi:play-circle" /></a>
+    </div>
+    <h3>Web project</h3>
+    <p>
+      I also built <a href="/app-lottery">The App Lottery</a>, a website that
+      spotlights a randomly selected iOS app every Sunday.
+    </p>
+    <h3 id="support">Support my work</h3>
+    <p>
+      Enjoy one of my apps? <a href="https://apps.apple.com/us/developer/richard-witherspoon/id1690898003">Leave a review</a>{" "}
+      or <a href="https://venmo.com/u/rspoon3">send a tip on Venmo</a>.
+    </p>
+  </div>
+</div>
+
+<style>
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 100px); }
+  .intro { display: flex; gap: 20px; align-items: center; }
+  img { width: 68px; border-radius: 50%; background: var(--rule); }
+  h3 { font-size: 1.45rem; font-weight: 600; }
+  p + h3 { margin-top: 32px; }
+  p { margin-top: 14px; line-height: 1.7; color: var(--muted); }
+  a { font-weight: 650; color: var(--accent); }
+  p a, a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .press, .social { display: flex; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  .press { gap: 10px 18px; font-size: .9rem; margin-bottom: 32px; }
+  .press a { display: inline-flex; align-items: center; gap: 6px; }
+  .social { gap: 7px; margin-left: -10px; }
+  .social a { display: grid; place-items: center; height: 42px; width: 42px; font-size: 20px; border-radius: 50%; }
+  .social a:hover { background: var(--rule); }
+  @media (max-width: 800px) {
+    .about { grid-template-columns: 1fr; }
+    #about { order: 1; }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import { Icon } from "astro-icon/components";
+import Layout from "../layouts/Layout.astro";
+import Masthead from "../components/Masthead.astro";
+import Footer from "../components/home/Footer.astro";
+---
+<Layout title="Page not found | Richard Witherspoon III" description="Find Richard Witherspoon’s apps and writing.">
+  <meta slot="head" name="robots" content="noindex" />
+  <Masthead />
+  <main id="main" class="wrap">
+    <div class="print" aria-hidden="true">
+      <span>4</span>
+      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor">
+        <circle cx="80" cy="80" r="76" fill="var(--paper)" stroke-width="4" />
+        <circle cx="80" cy="80" r="66" stroke-dasharray="2 6" stroke-width="6" />
+        {Array.from({ length: 4 }, (_, i) => (
+          <path d="M80 7v15" stroke-width="4" transform={`rotate(${90*i} 80 80)`} />
+        ))}
+        <g transform="rotate(33 80 80)" stroke-width="2">
+          <path d="M80 19L98 80H62Z" fill="#df4826" />
+          <path d="M80 141L98 80H62Z" fill="currentColor" />
+          <circle cx="80" cy="80" r="7" fill="var(--paper)" />
+        </g>
+      </svg>
+      <span>4</span>
+    </div>
+    <div>
+      <p class="meta">Error 404</p>
+      <h1>Page not found</h1>
+      <p class="message">This link may be out of date. Try the homepage or search the writing archive.</p>
+      <div class="actions">
+        <a class="jump" href="/"><Icon name="bi:arrow-left" /> Back home</a>
+        <a class="jump" href="/blog/#post-search-input"><Icon name="bi:search" /> Search posts</a>
+      </div>
+    </div>
+  </main>
+  <Footer showSocials />
+</Layout>
+
+<style>
+  main { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 6%; padding-block: clamp(40px, 6vw, 88px); }
+  .print {
+    container-type: inline-size; display: flex; align-items: center; justify-content: center; aspect-ratio: 1.8;
+    background: radial-gradient(#df489026 1px, transparent 1px) 0 0 / 5px 5px, #f2dab6;
+  }
+  .print span { font: 600 47cqw/1 var(--display); letter-spacing: -.04em; }
+  .print svg { width: 34%; margin: 3% 2% 0; }
+  .meta { color: var(--accent); font-weight: bold; }
+  h1 { font-size: clamp(2.7rem, 5vw, 4.6rem); font-weight: 500; margin-block: 12px; letter-spacing: -.055em; }
+  .message { max-width: 38ch; color: #46423e; font: 1.18rem/1.55 Georgia, serif; }
+  .actions { display: flex; gap: 8px 26px; flex-wrap: wrap; margin-top: 20px; }
+  @media (max-width: 780px) {
+    main { grid-template-columns: 1fr; gap: 26px; padding-block: 26px 38px; }
+    .message { font-size: 1.08rem; }
+  }
+</style>

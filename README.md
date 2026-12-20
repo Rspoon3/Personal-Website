@@ -1,5 +1,9 @@
 # Personal Website
 
+## Homepage
+
+The homepage features the newest published blog post and up to three recent stories. The first four apps in `src/json/apps.json` appear by default. Select **All apps** to see the full list in the same order. Short descriptions are in `src/lib/portfolio.ts`.
+
 ## Blog
 
 Posts are plain markdown files in `src/content/blog/`. The file name becomes the URL (`my-post.md` → `/blog/my-post`).

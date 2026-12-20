@@ -1,21 +1,9 @@
 ---
-import AppHead from "../../components/AppHead.astro";
-import Header from "../../components/Header.astro";
-import HeroSection from "../../components/HeroSection.astro";
-import IconGrid from "../../components/IconGrid.astro";
-import LandingPageFooter from "../../components/LandingPageFooter.astro";
-
+import AppLanding from "../../layouts/AppLanding.astro";
 import heroImage from "../../images/car-identifier/Corvette.png";
 import appIcon from "../../images/car-identifier/AppIcon_512.png";
-import downloadOnAppStoreBlack from "../../images/misc/download-on-app-store-black.svg";
-import apps from "../../json/apps.json";
 
-const carIdentifier = apps.find(
-  (app) => app.title === "Car Identifier: AI Scanner"
-);
-const appLink = carIdentifier.appId ? `https://apps.apple.com/us/app/id${carIdentifier.appId}` : null;
-
-const iconGridItems = [
+const features = [
   {
     icon: "bi:camera-fill",
     title: "AI-Powered Vehicle Scanning",
@@ -37,25 +25,9 @@ const iconGridItems = [
 ];
 ---
 
-<html lang="en">
-  <AppHead title={carIdentifier.title} appId={carIdentifier.appId} />
-  <body class="text-[#95C5DE] font-sans" style="background-color: #0a0117;">
-    <Header
-      title={carIdentifier.title}
-      appIcon={appIcon}
-      appLink={appLink}
-      detailsPageLink="/car-identifier"
-      style="color: #95C5DE"
-    />
-    <HeroSection
-      heroImage={heroImage}
-      appIcon={appIcon}
-      title={carIdentifier.title}
-      tagline="Instant AI-powered car, truck & motorcycle ID."
-      appLink={appLink}
-      downloadButton={downloadOnAppStoreBlack}
-    />
-    <IconGrid items={iconGridItems} />
-    <LandingPageFooter bgColor="#273C65" />
-  </body>
-</html>
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#c8d5e7"
+/>

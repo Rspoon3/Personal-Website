@@ -1,19 +1,9 @@
 ---
-import AppHead from "../../components/AppHead.astro";
-import Header from "../../components/Header.astro";
-import HeroSection from "../../components/HeroSection.astro";
-import IconGrid from "../../components/IconGrid.astro";
-import LandingPageFooter from "../../components/LandingPageFooter.astro";
-
+import AppLanding from "../../layouts/AppLanding.astro";
 import heroImage from "../../images/hot-takes/heroImage.png";
 import appIcon from "../../images/hot-takes/appIconLight.png";
-import downloadOnAppStoreBlack from "../../images/misc/download-on-app-store-black.svg";
-import apps from "../../json/apps.json";
 
-const hotTakes = apps.find((app) => app.title === "Hot Takes");
-const appLink = hotTakes.appId ? `https://apps.apple.com/us/app/id${hotTakes.appId}` : null;
-
-const iconGridItems = [
+const features = [
   {
     icon: "bi:arrow-left-right",
     title: "Swipe to Judge",
@@ -34,24 +24,9 @@ const iconGridItems = [
 ];
 ---
 
-<html lang="en">
-  <AppHead title="Hot Takes" appId={hotTakes.appId} />
-  <body class="text-white" style="background-color: #170f01ff;">
-    <Header
-      title={hotTakes.title}
-      appIcon={appIcon}
-      appLink={appLink}
-      detailsPageLink="/hot-takes"
-    />
-    <HeroSection
-      heroImage={heroImage}
-      appIcon={appIcon}
-      title="Hot Takes"
-      tagline="Overrated or Underrated?"
-      appLink={appLink}
-      downloadButton={downloadOnAppStoreBlack}
-    />
-    <IconGrid items={iconGridItems} />
-    <LandingPageFooter bgColor="#0a0117" />
-  </body>
-</html>
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#f4bdab"
+/>

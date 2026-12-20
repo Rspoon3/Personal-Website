@@ -1,10 +1,12 @@
 ---
+import Favicon from "../../components/Favicon.astro";
 const redirectTo = "https://github.com/Rspoon3/Shotbot/blob/main/PRIVACY.MD";
 const delayInSeconds = 0; // Redirect immediately
 ---
 
 <html lang="en">
   <head>
+    <Favicon />
     <meta charset="UTF-8">
     <meta http-equiv="refresh" content={`${delayInSeconds};url=${redirectTo}`} />
     <title>Redirecting to Privacy Policy...</title>

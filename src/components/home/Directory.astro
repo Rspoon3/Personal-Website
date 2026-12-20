@@ -1,0 +1,62 @@
+---
+import { Icon } from "astro-icon/components";
+import { projects } from "../../lib/portfolio";
+import { Image } from "astro:assets";
+import SoldBadge from "../SoldBadge.astro";
+---
+<div data-directory>
+  <div class="heading">
+    <h2>From the workshop</h2>
+    <button class="jump toggle" aria-controls="app-list" aria-expanded="false">
+      <span>All apps</span><Icon name="bi:chevron-down" />
+    </button>
+  </div>
+  <ul class="entries" id="app-list">
+    {projects.map(app => (
+      <li>
+        <a href={app.slug}>
+          <Image
+            src={app.hero}
+            alt=""
+            widths={[320, 560, 900, 1200]}
+            sizes="(max-width: 600px) 90vw, (max-width: 970px) 44vw, (max-width: 1310px) 21vw, 273px"
+          />
+          <div>
+            <h3>{app.title}{app.sold && <>{" "}<SoldBadge /></>}</h3>
+            <p>{app.label}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="status" role="status">{projects.length} apps</p>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[aria-controls="app-list"]')!;
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.querySelector("span")!.textContent = expanded ? "Show less" : "All apps";
+  });
+</script>
+
+<style>
+  h2 { font-weight: 500; }
+  .toggle[aria-expanded=true] :global(svg) { transform: rotate(180deg); }
+  [data-directory]:has([aria-expanded=false]) :is(.status, li:nth-child(n+5)) { display: none; }
+  .entries { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
+  .entries a { display: block; height: 100%; }
+  .entries img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 6px; margin-bottom: 13px; }
+  .entries a:hover { color: var(--accent); }
+  h3 { font-size: clamp(1.38rem, 1.85vw, 1.78rem); font-weight: 550; letter-spacing: -.03em; text-wrap: pretty; }
+  p { font-size: .88rem; color: var(--muted); margin-top: 4px; }
+  .status { margin-top: 22px; }
+  @media (max-width: 970px) {
+    .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  }
+  @media (max-width: 600px) {
+    .entries { grid-template-columns: 1fr; }
+    h3 { font-size: 1.5rem; }
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import AppLanding from "../../layouts/AppLanding.astro";
+import heroImage from "../../images/math flash/heroImage.png";
+import appIcon from "../../images/math flash/appIcon.png";
+
+const features = [
+  {
+    icon: "bi:calculator",
+    title: "Arithmetic practice",
+    description: "Choose addition, subtraction, multiplication or division. Math Flash Plus lets you mix all four in one session.",
+  },
+  {
+    icon: "bi:stopwatch",
+    title: "Set your pace",
+    description: "Pick a number of problems and work at your own pace, or race the clock in timed mode with Plus.",
+  },
+  {
+    icon: "bi:123",
+    title: "Targeted practice",
+    description: "Choose a difficulty level. With Plus, focus on a specific times table or division fact, or try Expert.",
+  },
+  {
+    icon: "bi:arrow-counterclockwise",
+    title: "Try missed problems again",
+    description: "See your score and time after each session. With Plus, retry just the problems you missed.",
+  },
+  {
+    icon: "bi:trophy",
+    title: "Game Center",
+    description: "Compare scores with friends on the leaderboards and unlock achievements as you solve more problems.",
+  },
+  {
+    icon: "bi:grid",
+    title: "Widgets and shortcuts",
+    description: "Start a practice session from a Home Screen widget or ask Siri to launch your favorite exercise.",
+  },
+];
+---
+
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#cce9f7"
+/>

@@ -3,32 +3,23 @@ title: "Car Identifier: AI Scanner Privacy Policy"
 layout: "../../layouts/MarkdownLayout.astro"
 ---
 
-# Privacy Policy
+# Car Identifier: AI Scanner Privacy Policy
 
-**Car Identifier: AI Scanner** values your privacy and is committed to protecting your personal information. This Privacy Policy explains how your data is handled when you use the app.
+When you submit a vehicle for identification, Car Identifier sends the image and your messages through my server to OpenAI. Follow-up questions can include earlier conversation messages to give the model context. Images may contain faces, license plates or other identifying details. Check the image before submitting it.
 
-## Information We Collect and Use
+## Processing and history
 
-When you use **Car Identifier: AI Scanner**, your **images and messages** that you provide for vehicle identification are sent securely to **OpenAI**, a third-party service that powers the AI scanning functionality. This means:
+OpenAI uses the submitted content to generate an identification or reply. The app keeps conversation history for you to revisit. My server handles the request and returns the result. I do not use your images or messages for advertising or keep them on my server beyond what is needed to provide the service. The hosting provider can process connection information such as your IP address and may retain diagnostic logs.
 
-- Your images and messages are transmitted to OpenAI’s servers for processing.
-- OpenAI uses this data to generate identification results and responses.
-- We do not store your images or messages beyond what is necessary to facilitate your use of the service.
-
-## Third-Party Services: OpenAI
-
-OpenAI is a separate entity with its own privacy policies and practices. For detailed information on how OpenAI handles your data, please review their [Privacy Policy](https://openai.com/policies/privacy-policy).
-
-By using **Car Identifier: AI Scanner**, you acknowledge and consent to your images and messages being processed by OpenAI as described.
-
-## Your Data and Privacy
-
-- While images and messages for vehicle identification are sent to OpenAI for processing, **Car Identifier: AI Scanner** itself does not store or share your personal data off device.
-- We do not use your data for advertising or share it with any parties other than OpenAI for the limited purpose of providing the AI scanning functionality.
+For information on OpenAI’s handling of requests, see its [privacy policy](https://openai.com/policies/privacy-policy/) and [API data controls](https://platform.openai.com/docs/guides/your-data).
 
 ## Consent
 
-By using the app, you consent to the collection, transfer, and processing of your images and messages by OpenAI as described.
+By using the app, you consent to the processing of your images and messages as described above.
+
+## Contact
+
+For privacy questions or requests about your data, email [richardwitherspoon3@gmail.com](mailto:richardwitherspoon3@gmail.com). I receive your email address, message and any attachments you include. Email providers may retain these messages under their own policies.
 
 ## Business Transfers
 
@@ -39,3 +30,4 @@ In the event of a merger, acquisition, or sale of assets, data may be transferre
 We may update this privacy policy periodically to reflect changes in practices or legal requirements. Updates will be posted on this page with a revised "Last Updated" date.
 
 - **May 31, 2025:** Initial Privacy Policy
+- **December 19, 2026:** Clarified the identification service and follow-up messages.

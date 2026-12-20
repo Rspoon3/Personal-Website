@@ -1,4 +1,5 @@
 ---
+import Favicon from "./Favicon.astro";
 import "../styles/global.css";
 interface Props {
   title: string;
@@ -9,6 +10,7 @@ const { title, appId } = Astro.props;
 ---
 
 <head>
+  <Favicon />
   <meta charset="UTF-8" />
   <title>{title}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

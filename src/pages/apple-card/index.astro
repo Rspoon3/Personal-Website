@@ -1,0 +1,31 @@
+---
+import AppLanding from "../../layouts/AppLanding.astro";
+import heroImage from "../../images/apple card/payment-dial.png";
+import appIcon from "../../images/apple card/AppIcon_180.png";
+
+const features = [
+  {
+    icon: "bi:pie-chart",
+    title: "Payment dial",
+    description: "Drag the dial to change a simulated payment amount and see the estimated interest change.",
+  },
+  {
+    icon: "bi:receipt",
+    title: "Sample purchases",
+    description: "Explore a mock transaction history and open individual purchases to see their details.",
+  },
+  {
+    icon: "bi:chat-dots",
+    title: "Demo conversation",
+    description: "See how a support conversation could look inside Wallet without contacting Apple.",
+  },
+];
+---
+
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#ead4e6"
+  showPrivacyPolicy={false}
+/>

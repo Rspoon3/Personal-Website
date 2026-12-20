@@ -3,49 +3,44 @@ title: "Sync Spin Privacy Policy"
 layout: "../../layouts/MarkdownLayout.astro"
 ---
 
-# Privacy Policy
+# Sync Spin Privacy Policy
 
-**Sync Spin** is designed with your privacy in mind. The app ensures that your data remains private and secure. No user data is collected, stored, or shared with external parties beyond what is essential for subscription management.
+Sync Spin uses Bluetooth to connect to compatible cycling equipment and read metrics such as cadence, resistance, power and speed. It stores workout history on your device.
 
-## Information We Do Not Collect
+## Equipment connections
 
-The **Sync Spin** app does not collect, store, or share any personal information or usage data, such as:
+Some Echelon bikes require an online check before they send metrics. For those bikes, the app sends the connection challenge supplied by the bike to Echelon’s service and uses the response to start the connection. The service can see the network address of the request. The connection request does not include your ride history.
 
-- Names
-- Email addresses
-- Usage analytics
-- Any other identifiable or non-identifiable data about you or your device
+## Apple Health and iCloud
 
-## iCloud Integration
+With permission, Sync Spin can read workout metrics from Apple Health and save cycling workouts from Apple Watch. Health permissions can be changed in the Health app or Settings.
 
-Sync Spin uses **Apple's iCloud service** to securely store and sync your data across your devices. iCloud is managed and operated by **Apple Inc.**, ensuring:
+Sync Spin uses Apple’s CloudKit to sync ride data across devices when iCloud is available and enabled. Your iCloud and Health settings control syncing through Apple’s services. See [Apple’s privacy policy](https://www.apple.com/legal/privacy/).
 
-- End-to-end encryption during data transfer and storage.
-- Your data remains private and cannot be accessed by third parties, including Sync Spin.
-- Control over your iCloud data is managed directly via your **Apple ID settings**.
+## Sharing
 
-### How iCloud is Used
-
-- Ride performance and historical data may be stored securely in iCloud to enable cross-device syncing.
-- Data synced via iCloud is accessible only to your iCloud account.
-
-Sync Spin does **not** have direct access to your iCloud account credentials.
+If you export a workout or share a chart, the destination you choose receives the information in that export. Review the metrics and dates before sharing.
 
 ## Consent
 
 By using the app, you consent to this privacy policy.
 
+## Contact
+
+For privacy questions or requests about your data, email [richardwitherspoon3@gmail.com](mailto:richardwitherspoon3@gmail.com). I receive your email address, message and any attachments you include. Email providers may retain these messages under their own policies.
+
 ## Business Transfers
 
 If **Sync Spin**, or substantially all of its assets, were acquired, subscription-related data might be one of the assets transferred to the new entity. You acknowledge that such transfers may occur, and any acquirer of **Sync Spin** will be bound by this privacy policy.
 
-## Privacy Policy for Children
+## Children’s privacy
 
-The app does not collect, store, or share any personal information, ensuring compliance with the **Children's Online Privacy Protection Act (COPPA)**. If you are a parent or guardian and believe that your child has provided personal data while contacting us, please reach out, and we will take steps to remove it.
+If you are a parent or guardian concerned about information your child may have shared, contact me so I can investigate and help with removal.
 
 ## Privacy Policy Changes
 
 From time to time, this privacy policy may be updated to reflect changes in the app or legal requirements. Updates will be posted on this page, and the **"Last Updated"** date will be modified accordingly.
 
 - **December 28, 2024:** Initial Privacy Policy
-- **March 10, 2025:** Grammer Corrections
+- **March 10, 2025:** Grammar corrections
+- **December 19, 2026:** Clarified equipment connections, Health access, iCloud and exports.

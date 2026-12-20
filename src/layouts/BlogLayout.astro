@@ -1,6 +1,7 @@
 ---
 import Layout from "./Layout.astro";
-import HomeFooter from "../components/HomeFooter.astro";
+import Masthead from "../components/Masthead.astro";
+import Footer from "../components/home/Footer.astro";
 
 interface Props {
   title: string;
@@ -42,21 +43,13 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
     )}
   </Fragment>
 
-  <div class="min-h-screen flex flex-col">
-    <header class="max-w-2xl w-full mx-auto px-6 pt-8 flex items-center justify-between">
-      <a href="/" class="font-semibold hover:opacity-70 transition-opacity">
-        Richard Witherspoon
-      </a>
-      <nav class="flex items-center gap-5 text-sm">
-        <a href="/blog" class="hover:opacity-70 transition-opacity">Blog</a>
-        <a href="/blog/rss.xml" class="hover:opacity-70 transition-opacity">RSS</a>
-      </nav>
-    </header>
-
-    <main class="max-w-2xl w-full mx-auto px-6 py-12 flex-1">
-      <slot />
-    </main>
-
-    <HomeFooter />
-  </div>
+  <Masthead />
+  <main id="main" class="wrap">
+    <slot />
+  </main>
+  <Footer showSocials />
 </Layout>
+
+<style>
+  main { padding-block: clamp(24px, 3vw, 40px) 48px; min-height: 55vh; }
+</style>

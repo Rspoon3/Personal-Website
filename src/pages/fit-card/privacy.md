@@ -3,9 +3,9 @@ title: "Fit Card Privacy Policy"
 layout: "../../layouts/MarkdownLayout.astro"
 ---
 
-# Privacy Policy
+# Fit Card Privacy Policy
 
-**Fit Card** is designed with your privacy in mind. Your workout and health data stays on your device, and the app reads from Apple Health only — it never writes your data and does not send it to external servers.
+**Fit Card** reads workouts from Apple Health to create cards on your device. It does not write to Health.
 
 ## Information We Access
 
@@ -19,8 +19,8 @@ To build shareable cards, **Fit Card** may access the following on your device, 
 
 ## How We Use Your Data
 
-- **Local Processing:** Everything happens on your device. Cards are generated locally and exported as images you choose to save or share.
-- **Read-Only Health Access:** **Fit Card** reads from Apple Health and never writes to it. Your workouts stay on your device.
+- **Card creation.** Fit Card creates the card on your device. If you save or share it, the destination receives the image, including any health metrics, route or location label you selected.
+- **Apple services.** Looking up a location label or loading a map may send location information to Apple Maps. Music searches and artwork downloads can make requests to Apple Music and its artwork servers.
 - **No External Servers:** Your health, photo, music, and location data is not uploaded, stored, or processed on any server controlled by us.
 
 ## Information We Do Not Collect
@@ -29,11 +29,10 @@ The **Fit Card** app does not collect or store:
 
 - Names or email addresses
 - Usage analytics or tracking data
-- Any data beyond what is needed to build a card on your device
 
 ## Your Data Stays Private
 
-- All health data accessed from Apple Health remains on your device.
+- Apple manages Health data and syncing according to your device settings.
 - Photos, artwork, and location are used only to render the card you are creating.
 - Cards you export are saved or shared only where you choose to send them.
 - You can revoke Health, Photos, Music, Location, or Notification access at any time in the iOS Settings app.
@@ -55,3 +54,4 @@ The app does not knowingly collect personal information from children under 13. 
 From time to time, this privacy policy may be updated to reflect changes in the app or legal requirements. Updates will be posted on this page, and the "Last Updated" date will be modified accordingly.
 
 - **June 28, 2026:** First Published
+- **December 19, 2026:** Clarified map requests, music artwork and the contents of shared cards.

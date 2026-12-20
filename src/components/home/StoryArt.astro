@@ -1,0 +1,43 @@
+---
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import type { BlogPost } from "../../lib/blog";
+const { post } = Astro.props as { post: BlogPost };
+const symbols = [
+  "sun-fill", "cloud-fill", "apple", "asterisk", "bicycle", "play-circle-fill", "flower1", "emoji-smile-fill", "lightning-fill",
+  "eye-fill", "camera-fill", "bell-fill", "type", "stars", "heart-fill", "cursor-fill", "activity", "globe2",
+  "star-fill", "music-note-beamed", "chat-text-fill", "gear-fill", "command", "pencil-fill", "pie-chart-fill", "suit-club-fill", "cloud-fill",
+  "stopwatch-fill", "moon-stars-fill", "bookmark-fill", "gear-wide-connected", "person-fill", "apple", "envelope-open-fill", "asterisk", "soundwave",
+];
+---
+{post.data.cover ? (
+  <Image src={post.data.cover as ImageMetadata} width={820} alt="" />
+) : post.id === "sfsymbols-3-3" ? (
+  <div class="print" aria-hidden="true">
+    <div class="symbols">
+      {symbols.map(symbol => <Icon name={`bi:${symbol}`} />)}
+    </div>
+    <div class="key"><Icon name="bi:command" /></div>
+  </div>
+) : (
+  <div class="watch" aria-hidden="true">
+    <Icon name={post.data.tags.includes("watchos") ? "bi:smartwatch" : "bi:braces"} />
+  </div>
+)}
+<style>
+  img, .print, .watch { width: 100%; height: 100%; object-fit: cover; }
+  .print, .watch { display: grid; place-items: center; overflow: hidden; position: relative; container-type: inline-size; }
+  .print { background: #f2dab6; color: #22201d; }
+  .symbols {
+    display: grid; grid-template-columns: repeat(9, 1fr); place-items: center;
+    width: 103%; height: 110%; font-size: 5.7cqw; transform: rotate(-9deg) scale(1.14);
+  }
+  .symbols :global(svg:nth-child(3n+1)), .symbols :global(svg:nth-child(8n)) { color: #d74523; }
+  .symbols :global(svg:nth-child(5n)) { color: #fff7e5; }
+  .key {
+    position: absolute; display: grid; place-items: center; width: 31%; aspect-ratio: 1; border-radius: 24%;
+    background: #ed4b27; color: #fffaeb; font-size: 20cqw; box-shadow: 0 1.55cqw 0 #26221e;
+    border: .42cqw solid #26221e; transform: rotate(-9deg);
+  }
+  .watch { background: #32333e; color: #f2dfa7; font-size: 44px; }
+</style>

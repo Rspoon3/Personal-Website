@@ -51,13 +51,13 @@
   },
   {
     "title": "Photo Ranker",
-    "tagline": "Find your best photos faster.",
+    "tagline": "Find your best photos and clean up your library.",
     "icon": "/images/photo-ranker/appIcon.png",
     "slug": "/photo-ranker",
     "appId": "6753663295",
     "heroImage": "../images/photo-ranker/device_promo_banner.png",
-    "shortDescription": "Can't decide which photo is best? Photo Ranker makes it easy to find your favorite shots through simple side-by-side comparisons.",
-    "description": "Photo Ranker helps you discover your best photos through intelligent side-by-side comparisons. Select multiple photos from your library or files, then compare them two at a time. Choose your preferred image in each matchup, and Photo Ranker's smart algorithm reveals your final ranking from best to worst. With flexible viewing modes (horizontal, vertical, and overlay), progress tracking, and the ability to undo choices, finding your favorites has never been easier. Perfect for photographers choosing their best shots, travelers selecting vacation photos, or anyone making decisions about profile pictures and social media content."
+    "shortDescription": "Compare photos in pairs to find your favorites, then swipe through your library to clear out the clutter.",
+    "description": "Choose photos from your library or Files and pick your favorite in each matchup. Compare every pair or use Photo Ranker Plus for faster ranking modes. Revisit memories with On This Day, swipe through screenshots and bursts, and review your trash pile before deleting photos. Cleanup History shows how much space you’ve freed up."
   },
   {
     "title": "Hot Takes",
@@ -162,12 +162,13 @@
   {
     "title": "Cinematic",
     "tagline": "Search. Save. Simple.",
-    "slug": "https://cinematicapp.netlify.app/",
+    "slug": "/cinematic",
     "appId": "1537142179",
     "icon": "/images/cinematic/AppIcon_512.png",
     "heroImage": "../images/cinematic/device_promo_banner.png",
-    "shortDescription": "Browse which movies are playing, the most popular, upcoming, and the most top rated movies of all time. Check different categories, search for any movie, and save your favorites to your own curated collection. With Cinematic, movies have never looked so good.",
-    "description": "Cinematic lets you browse which movies are playing, the most popular, upcoming, and the most top rated movies of all time. With full iOS 13 and iPad support, it looks gorgeous in both light and dark mode. With a clean and intuitive UI, everything is easy to find and use. Check different categories, search for any movie, and save your favorites to your own personal collection. With Cinematic, movies have never looked so good."
+    "shortDescription": "Cinematic was a movie discovery app for iPhone and iPad. Browse releases, look up films and build a personal collection.",
+    "description": "I built Cinematic for iPhone and iPad and later sold it. The app brought movie discovery, search and personal collections together in one place.",
+    "sold": true
   },
   {
     "title": "NYAB Field Service",
@@ -180,32 +181,33 @@
   },
   {
     "title": "Body Insights",
-    "tagline": "Your health, customized for you.",
-    "slug": "https://bodyinsights.netlify.app",
+    "tagline": "See your Apple Health trends at a glance.",
+    "slug": "/body-insights",
     "appId": "1397531585",
     "icon": "/images/body insights/AppIcon_180.png",
     "heroImage": "../images/body insights/light_phone_banner.png",
-    "shortDescription": "Customize your health statistics to your liking while keeping all of your data safe. See bar charts and line graphs along with statistics of the most popular categories supported by Health Kit. Over 60 types are currently supported such as steps, distance, swimming, walking/running, water, and many more!",
-    "description": "Body Insights lets you customize your health statistics to your liking while keeping all of your data safe. See bar charts and line graphs along with statistics of the most popular categories supported by Health Kit. Over 60 types are currently supported such as steps, distance, swimming, walking/running, water, and many more! With full iOS 13 support, Body Insights looks gorgeous in both light and dark mode. With a clean and intuitive UI, everything is easy to find and use."
+    "shortDescription": "Explore your Apple Health data with charts and statistics for activity, distance, nutrition and more.",
+    "description": "Body Insights turns your Apple Health measurements into charts. Compare trends over time, choose your favorite measurements and export your data."
   },
   {
     "title": "Apple Card",
-    "tagline": "The credit card that we all deserve.",
-    "slug": "https://applecard.netlify.app/",
+    "tagline": "An independent Wallet prototype inspired by Apple’s 2019 announcement.",
+    "slug": "/apple-card",
     "appId": null,
     "icon": "../images/apple card/AppIcon_180.png",
     "heroImage": "../images/apple card/device_promo_banner.png",
-    "shortDescription": "An interactive mockup of the Apple Card that apple announced on March 25, 2019. See all of the great features and benefits that Apple Card will provide when available.",
-    "description": "On March 25, 2019 Apple held an event announcing its new services plans. This included Apple Card. I thought that the card and application associated with it looked very interesting. As a jr developer I was intrigued with how they might have coded the UI. As such, I was intrigued and very much wanted to get the card and explore the app that came with it. Unfortunately it was announced that it wouldn't be available until this summer. Not to be deterred I thought I would make my own version of the Apple Card App! This is just a simulation of what I expected Apple's final application to look and feel like. The entire thing was based off the videos and photos that the company has released to the public. I have no information about the actual application or card. This is entirely an interactive UI mockup."
+    "shortDescription": "An interactive mockup of the Apple Card experience, built from public photos and videos in 2019.",
+    "description": "I built this prototype after Apple announced Apple Card in March 2019. I used public videos and photos to explore how the payment dial, purchases and messaging might work. It uses simulated data and does not process payments.",
+    "sourceUrl": "https://github.com/Rspoon3/Apple-Card"
   },
   {
     "title": "Math Flash",
     "tagline": "Practice makes perfect.",
-    "slug": "https://mathflash.netlify.app",
+    "slug": "/math-flash",
     "appId": "1449259588",
-    "icon": "/images/math flash/AppIcon_512.png",
+    "icon": "/images/math flash/appIcon.png",
     "heroImage": "../images/math flash/device_promo_banner.png",
-    "shortDescription": "Math Flash is the easiest way to practice your math skills and is made for skill levels of all ages. Work on subtraction, addition, multiplication, and division. With an engaging and intuitive interface, children won't want to put it down.",
-    "description": "Cinematic lets you browse which movies are playing, the most popular, upcoming, and the most top rated movies of all time. With full iOS 13 and iPad support, it looks gorgeous in both light and dark mode. With a clean and intuitive UI, everything is easy to find and use. Check different categories, search for any movie, and save your favorites to your own personal collection. With Cinematic, movies have never looked so good."
+    "shortDescription": "Practice addition, subtraction, multiplication and division at your own pace. Pick a difficulty and check your score after each session.",
+    "description": "Math Flash helps you practice mental math in short sessions. Choose an operation, set the number of problems and see how many you get right. Track achievements in Game Center or launch a session from a widget. Math Flash Plus adds mixed operations, timed challenges, targeted practice and the option to retry missed problems."
   }
 ]

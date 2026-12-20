@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Richard Witherspoon</title>
+  <rect width="96" height="96" rx="19" fill="#f9f7f1"/>
+  <path fill="#201f1c" fill-rule="evenodd" d="M5 24H25C37 24 42 29 42 37C42 43 38 48 30 50L41 65Q43 69 47 69V72H34L20 51H19V65Q19 69 25 69V72H5V69Q10 69 10 65V31Q10 27 5 27ZM19 28V48C28 48 33 45 33 37C33 30 29 27 19 28Z"/>
+  <path fill="#b33920" d="M40 24H57V27Q52 27 53 31L61 56L68 34L67 31Q66 27 62 27V24H79V27Q74 27 75 31L82 56L89 31Q90 27 85 27V24H98V27Q95 27 93 32L81 72H77L69.8 42L60 72H56L44 32Q43 27 40 27Z" transform="translate(4) scale(.9 1)"/>
+</svg>
