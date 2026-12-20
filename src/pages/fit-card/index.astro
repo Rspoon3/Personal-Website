@@ -1,21 +1,9 @@
 ---
-import AppHead from "../../components/AppHead.astro";
-import Header from "../../components/Header.astro";
-import HeroSection from "../../components/HeroSection.astro";
-import IconGrid from "../../components/IconGrid.astro";
-import LandingPageFooter from "../../components/LandingPageFooter.astro";
-
+import AppLanding from "../../layouts/AppLanding.astro";
 import heroImage from "../../images/fit-card/heroImage.png";
 import appIcon from "../../images/fit-card/appIcon.png";
-import downloadOnAppStoreBlack from "../../images/misc/download-on-app-store-black.svg";
-import apps from "../../json/apps.json";
 
-const fitCard = apps.find((app) => app.title === "Fit Card");
-const appLink = fitCard.appId
-  ? `https://apps.apple.com/us/app/id${fitCard.appId}`
-  : null;
-
-const iconGridItems = [
+const features = [
   {
     icon: "bi:heart-pulse",
     title: "Apple Health Workouts",
@@ -55,24 +43,9 @@ const iconGridItems = [
 ];
 ---
 
-<html lang="en">
-  <AppHead title="Fit Card" appId={fitCard.appId} />
-  <body class="text-white" style="background-color: #1a1a1a;">
-    <Header
-      title={fitCard.title}
-      appIcon={appIcon}
-      appLink={appLink}
-      detailsPageLink="/fit-card"
-    />
-    <HeroSection
-      heroImage={heroImage}
-      appIcon={appIcon}
-      title="Fit Card"
-      tagline="Turn your workouts into beautiful, shareable cards."
-      appLink={appLink}
-      downloadButton={downloadOnAppStoreBlack}
-    />
-    <IconGrid items={iconGridItems} />
-    <LandingPageFooter bgColor="#0a0a0a" />
-  </body>
-</html>
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#f5c9b3"
+/>

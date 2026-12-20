@@ -1,19 +1,9 @@
 ---
-import AppHead from "../../components/AppHead.astro";
-import Header from "../../components/Header.astro";
-import HeroSection from "../../components/HeroSection.astro";
-import IconGrid from "../../components/IconGrid.astro";
-import LandingPageFooter from "../../components/LandingPageFooter.astro";
-
+import AppLanding from "../../layouts/AppLanding.astro";
 import heroImage from "../../images/momentum/heroImage.png";
 import appIcon from "../../images/momentum/appIcon.png";
-import downloadOnAppStoreBlack from "../../images/misc/download-on-app-store-black.svg";
-import apps from "../../json/apps.json";
 
-const momentum = apps.find((app) => app.title === "Momentum");
-const appLink = momentum.appId ? `https://apps.apple.com/us/app/id${momentum.appId}` : null;
-
-const iconGridItems = [
+const features = [
   {
     icon: "bi:robot",
     title: "AI-Powered Feedback",
@@ -34,24 +24,9 @@ const iconGridItems = [
 ];
 ---
 
-<html lang="en">
-  <AppHead title="Momentum" appId={momentum.appId} />
-  <body class="text-white" style="background-color: #1a1a1a;">
-    <Header
-      title={momentum.title}
-      appIcon={appIcon}
-      appLink={appLink}
-      detailsPageLink="/momentum"
-    />
-    <HeroSection
-      heroImage={heroImage}
-      appIcon={appIcon}
-      title="Momentum"
-      tagline="AI-powered workout feedback that matches your vibe."
-      appLink={appLink}
-      downloadButton={downloadOnAppStoreBlack}
-    />
-    <IconGrid items={iconGridItems} />
-    <LandingPageFooter bgColor="#0a0a0a" />
-  </body>
-</html>
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#bde4df"
+/>

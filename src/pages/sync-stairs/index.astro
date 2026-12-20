@@ -1,21 +1,9 @@
 ---
-import AppHead from "../../components/AppHead.astro";
-import Header from "../../components/Header.astro";
-import HeroSection from "../../components/HeroSection.astro";
-import IconGrid from "../../components/IconGrid.astro";
-import LandingPageFooter from "../../components/LandingPageFooter.astro";
-
+import AppLanding from "../../layouts/AppLanding.astro";
 import heroImage from "../../images/sync-stairs/heroImage.png";
 import appIcon from "../../images/sync-stairs/appIcon.png";
-import downloadOnAppStoreBlack from "../../images/misc/download-on-app-store-black.svg";
-import apps from "../../json/apps.json";
 
-const syncStairs = apps.find((app) => app.title === "Sync Stairs");
-const appLink = syncStairs.appId
-  ? `https://apps.apple.com/us/app/id${syncStairs.appId}`
-  : null;
-
-const iconGridItems = [
+const features = [
   {
     icon: "bi:bluetooth",
     title: "Connects To Your STEPR",
@@ -55,24 +43,9 @@ const iconGridItems = [
 ];
 ---
 
-<html lang="en">
-  <AppHead title={syncStairs.title} appId={syncStairs.appId} />
-  <body class="text-white" style="background-color: #1a1206;">
-    <Header
-      title={syncStairs.title}
-      appIcon={appIcon}
-      appLink={appLink}
-      detailsPageLink="/sync-stairs"
-    />
-    <HeroSection
-      heroImage={heroImage}
-      appIcon={appIcon}
-      title={syncStairs.title}
-      tagline="Real-time stair climbing metrics"
-      appLink={appLink}
-      downloadButton={downloadOnAppStoreBlack}
-    />
-    <IconGrid items={iconGridItems} />
-    <LandingPageFooter bgColor="#1a1206" />
-  </body>
-</html>
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#f8d697"
+/>

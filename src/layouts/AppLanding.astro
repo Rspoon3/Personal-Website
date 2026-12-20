@@ -1,0 +1,55 @@
+---
+import type { ComponentProps } from "astro/types";
+import Layout from "./Layout.astro";
+import Masthead from "../components/Masthead.astro";
+import HeroSection from "../components/HeroSection.astro";
+import IconGrid from "../components/IconGrid.astro";
+import Footer from "../components/home/Footer.astro";
+import apps from "../json/apps.json";
+
+interface Props {
+  appIcon: ImageMetadata;
+  heroImage: ImageMetadata;
+  features: ComponentProps<typeof IconGrid>["items"];
+  tint: string;
+  offerCodesLink?: string;
+}
+
+const { appIcon, heroImage, features, tint, offerCodesLink } = Astro.props;
+const slug = Astro.url.pathname.replace(/\/$/, "");
+const app = apps.find(item => item.slug === slug);
+if (!app) throw new Error(`Missing app in apps.json for ${slug}`);
+const appLink = app.appId ? `https://apps.apple.com/us/app/id${app.appId}` : null;
+---
+<Layout title={app.title} description={app.shortDescription}>
+  <Fragment slot="head">
+    <link rel="canonical" href={new URL(slug, Astro.site)} />
+    {app.appId && <meta name="apple-itunes-app" content={`app-id=${app.appId}`} />}
+  </Fragment>
+
+  <Masthead />
+  <main id="main" class="wrap">
+    <HeroSection
+      title={app.title}
+      tagline={app.tagline}
+      appIcon={appIcon}
+      heroImage={heroImage}
+      tint={tint}
+      appLink={appLink}
+      offerCodesLink={offerCodesLink}
+    />
+    <section class="features" aria-labelledby="features-title">
+      <div class="heading">
+        <h2 id="features-title">Features</h2>
+        <a class="jump" href={`${slug}/privacy`}>Privacy policy</a>
+      </div>
+      <IconGrid items={features} />
+    </section>
+  </main>
+  <Footer showSocials />
+</Layout>
+
+<style>
+  .features { border-top: 1px solid; padding-block: clamp(24px, 3vw, 38px) clamp(38px, 5vw, 70px); }
+  h2 { font-weight: 500; }
+</style>

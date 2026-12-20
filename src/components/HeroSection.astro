@@ -1,48 +1,83 @@
 ---
 import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import badge from "../images/misc/download-on-app-store-black.svg";
 
-const { heroImage, appIcon, title, tagline, appLink, downloadButton } =
-  Astro.props;
+interface Props {
+  title: string;
+  tagline: string;
+  appIcon: ImageMetadata;
+  heroImage: ImageMetadata;
+  tint: string;
+  appLink: string | null;
+  offerCodesLink?: string;
+}
+
+const { title, tagline, appIcon, heroImage, tint, appLink, offerCodesLink } = Astro.props;
 ---
 
-<section class="relative py-12 flex flex-col md:flex-row items-start gap-16">
-  <!-- Top Color -->
-  <div class="absolute top-0 left-0 w-full h-1/2 bg-[#383242] rounded-b-[50px]">
+<section class="hero" aria-labelledby="app-title">
+  <div class="copy">
+    <Image class="app-icon" src={appIcon} width={180} alt="" loading="eager" />
+    <h1 id="app-title">{title}</h1>
+    <p>{tagline}</p>
+    <div class="actions">
+      {appLink && (
+        <a class="download" href={appLink}>
+          <Image src={badge} alt="Download on the App Store" loading="eager" />
+        </a>
+      )}
+      {offerCodesLink && <a class="jump" href={offerCodesLink}>Offer codes <Icon name="bi:arrow-right" /></a>}
+    </div>
   </div>
-
-  <!-- Bottom Color -->
-  <div class="absolute bottom-0 left-0 w-full h-1/2 bg-[#0a0117]"></div>
-
-  <!-- Content -->
-  <div
-    class="relative z-10 flex flex-col-reverse md:flex-row items-start gap-16 mx-auto my-12 max-w-6xl"
-  >
-    <!-- Left: Image -->
-    <div class="flex-shrink-0">
-      <Image
-        src={heroImage}
-        alt={title}
-        class="h-auto w-[400px] object-contain"
-      />
-    </div>
-
-    <!-- Right: Text and Download Button -->
-    <div class="text-center md:text-left flex flex-col mt-16 mx-auto">
-      <div
-        class="flex flex-col md:flex-row items-center mb-4 space-y-6 md:space-y-0 md:space-x-4"
-      >
-        <!-- Icon and Title -->
-        <Image src={appIcon} alt="App Icon" class="h-24 w-auto rounded-[20%]" />
-        <h1 class="text-2xl font-bold">{title}</h1>
-      </div>
-      <h2 class="text-2xl mb-4 py-6">{tagline}</h2>
-      <a href={appLink}>
-        <Image
-          src={downloadButton}
-          alt="Download on App Store"
-          class="h-16 w-auto mx-auto md:mx-0"
-        />
-      </a>
-    </div>
+  <div class="art" style={{ "--tint": tint }}>
+    <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {Array.from({length: 39}, (_, i) => (
+        <path d={`M-40 ${145 + 11 * i} C 130 ${-50 + 14 * i}, 390 ${620 + 3 * i}, 660 ${-110 + 15 * i}`} />
+      ))}
+    </svg>
+    <Image class="phone" src={heroImage} alt={`${title} on iPhone`} width={660} loading="eager" fetchpriority="high" />
   </div>
 </section>
+
+<style>
+  .hero {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center;
+    gap: clamp(32px, 5vw, 78px); padding-block: clamp(28px, 3vw, 42px);
+  }
+  .app-icon {
+    width: clamp(64px, 6vw, 88px); border-radius: 23%; background: white;
+    box-shadow: 0 0 0 1px #241d1212, 0 4px 8px #211b120d;
+  }
+  h1 {
+    font-size: clamp(3.6rem, 6.1vw, 5.8rem); font-weight: 500; line-height: .96;
+    letter-spacing: -.06em; margin-block: 24px 18px;
+  }
+  p { font: clamp(1.3rem, 1.95vw, 1.8rem)/1.32 Georgia, serif; color: #46423e; text-wrap: pretty; }
+  .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+  .download img { width: 170px; }
+  .download:hover { opacity: .8; }
+  .art {
+    position: relative; display: grid; place-items: center; overflow: hidden;
+    background: var(--tint); height: clamp(430px, 38vw, 530px);
+  }
+  .art svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    fill: none; stroke: color-mix(in srgb, var(--tint), black 27%); stroke-width: 1.2;
+  }
+  .phone {
+    position: absolute; height: 88%; width: auto; object-fit: contain;
+    filter: drop-shadow(6px 14px 12px #25190733); transform: rotate(7deg);
+  }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; gap: 25px; }
+    .copy { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 10vw, 3.5rem); }
+    .app-icon { width: clamp(52px, 14vw, 72px); }
+    p, .actions { grid-column: 1 / -1; }
+    .actions { margin-top: 4px; gap: 10px 17px; }
+    .download img { width: 146px; }
+    .art { height: clamp(335px, 94vw, 470px); }
+    .phone { transform: rotate(4deg); }
+  }
+</style>

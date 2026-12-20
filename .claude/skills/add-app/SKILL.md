@@ -77,9 +77,11 @@ Validate the JSON: `node -e "JSON.parse(require('fs').readFileSync('src/json/app
 
 ## 4. (Optional) Details page — `src/pages/<slug>/index.astro`
 
-Model it on `src/pages/momentum/index.astro`. It composes shared components:
-`AppHead`, `Header`, `HeroSection`, `IconGrid`, `LandingPageFooter`. Look the app
-up by title from `apps.json` and build `appLink` from `appId`.
+Use the shared `src/layouts/AppLanding.astro` layout as in `src/pages/momentum/index.astro`.
+It matches the route to the app's `slug` in `apps.json` and uses the title, tagline,
+short description, and App Store ID from that entry. Pick a light `tint` that
+complements the icon for the screenshot background. For an app with an offer
+codes page, pass its path as `offerCodesLink`.
 
 The `IconGrid` items use the **Bootstrap Icons** set via `astro-icon` (`bi:` prefix,
 e.g. `bi:heart-pulse`). The grid is 3-up on desktop; 3 or 6 items both look good.
@@ -94,42 +96,22 @@ Template:
 
 ```astro
 ---
-import AppHead from "../../components/AppHead.astro";
-import Header from "../../components/Header.astro";
-import HeroSection from "../../components/HeroSection.astro";
-import IconGrid from "../../components/IconGrid.astro";
-import LandingPageFooter from "../../components/LandingPageFooter.astro";
-
+import AppLanding from "../../layouts/AppLanding.astro";
 import heroImage from "../../images/<slug>/heroImage.png";
 import appIcon from "../../images/<slug>/appIcon.png";
-import downloadOnAppStoreBlack from "../../images/misc/download-on-app-store-black.svg";
-import apps from "../../json/apps.json";
 
-const app = apps.find((a) => a.title === "<Title>");
-const appLink = app.appId ? `https://apps.apple.com/us/app/id${app.appId}` : null;
-
-const iconGridItems = [
+const features = [
   { icon: "bi:heart-pulse", title: "<Feature>", description: "<...>" },
   // 3 or 6 items
 ];
 ---
 
-<html lang="en">
-  <AppHead title="<Title>" appId={app.appId} />
-  <body class="text-white" style="background-color: #1a1a1a;">
-    <Header title={app.title} appIcon={appIcon} appLink={appLink} detailsPageLink="/<slug>" />
-    <HeroSection
-      heroImage={heroImage}
-      appIcon={appIcon}
-      title="<Title>"
-      tagline="<Tagline>"
-      appLink={appLink}
-      downloadButton={downloadOnAppStoreBlack}
-    />
-    <IconGrid items={iconGridItems} />
-    <LandingPageFooter bgColor="#0a0a0a" />
-  </body>
-</html>
+<AppLanding
+  appIcon={appIcon}
+  heroImage={heroImage}
+  features={features}
+  tint="#bde4df"
+/>
 ```
 
 ## 5. (Optional) Privacy policy — `src/pages/<slug>/privacy.md`
