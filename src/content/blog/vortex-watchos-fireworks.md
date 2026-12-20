@@ -3,7 +3,11 @@ title: Bringing the fireworks to my watch
 description: Sync Stairs already celebrated records on the phone, but I mostly use the watch. Vortex wouldn't build for watchOS, so I fixed it, and it shipped in 1.0.6.
 date: 2026-12-01
 tags: [swift, watchos, open-source, ai]
+cover: ./images/watch-fireworks.webp
+coverAlt: Golden fireworks burst from the face of an orange-banded Apple Watch against a midnight blue sky.
 ---
+
+![Golden fireworks burst from the face of an orange-banded Apple Watch against a midnight blue sky.](./images/watch-fireworks.webp)
 
 I use my watch way more than my phone when I'm on the stair climber. [**Sync Stairs**](https://apps.apple.com/us/app/sync-stairs/id6807886795) already set off fireworks on the phone when you broke a record, but that's not where I was looking. So I wanted them on the watch.
 
