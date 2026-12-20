@@ -1,13 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
-import "@fontsource-variable/dm-sans";
-import "../styles/home.css";
+import Masthead from "../components/Masthead.astro";
 import StoryArt from "../components/home/StoryArt.astro";
 import Directory from "../components/home/Directory.astro";
 import About from "../components/home/About.astro";
 import Footer from "../components/home/Footer.astro";
-import { email } from "../lib/portfolio";
 import { getPosts, formatDate, readingTime } from "../lib/blog";
 
 const [lead, ...recent] = await getPosts();
@@ -18,21 +16,7 @@ const [lead, ...recent] = await getPosts();
     <link rel="alternate" type="application/rss+xml" title="Richard Witherspoon’s Blog" href="/blog/rss.xml" />
   </Fragment>
 
-  <a class="skip" href="#main">Skip to content</a>
-  <header id="top" class="wrap">
-    <div class="byline">
-      <span>iOS developer & engineering manager</span>
-      <span>Southern New Hampshire</span>
-    </div>
-    <h1><a href="#top">Richard Witherspoon III</a></h1>
-  </header>
-  <nav class="wrap" aria-label="Main">
-    <a href="#writing">Writing</a>
-    <a href="#apps">Apps</a>
-    <a href="#about">About</a>
-    <a href={email}>Contact <Icon name="bi:arrow-up-right" /></a>
-    <a class="rss" href="/blog/rss.xml" aria-label="RSS feed"><Icon name="bi:rss-fill" /><span>RSS</span></a>
-  </nav>
+  <Masthead />
   <main class="wrap" id="main">
     <section id="writing">
       {lead && (
@@ -72,26 +56,12 @@ const [lead, ...recent] = await getPosts();
 </Layout>
 
 <style>
-  .byline, nav, nav a, .archive { display: flex; align-items: center; }
-  .byline, .meta {
-    font: 500 .74rem/1.45 "Courier New", monospace; text-transform: uppercase; letter-spacing: .05em;
-  }
-  .byline { justify-content: space-between; margin-top: 28px; }
-  h1 { font-size: min(9.6vw, 8.1rem); text-align: center; font-weight: 500; letter-spacing: -.066em; margin: 2px 0 20px; line-height: 1; }
-  nav {
-    position: sticky; top: 0; z-index: 1; background: var(--paper);
-    border-block: 3px double var(--ink); border-bottom: 1px solid;
-    gap: clamp(22px, 3.5vw, 60px); height: 53px; font-weight: 650;
-  }
-  nav a, .archive { gap: 8px; }
-  nav a:hover, .story:hover, article a:hover h2 { color: var(--accent); }
-  .rss { margin-left: auto; font-size: .88rem; }
-  .rss :global(svg) { color: var(--accent); }
+  .archive { display: flex; align-items: center; }
+  .story:hover, article a:hover h2 { color: var(--accent); }
   #writing { padding-block: 38px; display: grid; grid-template-columns: 1.53fr 1fr; }
   article { padding-right: clamp(28px, 3.1vw, 50px); }
   .art { aspect-ratio: 2.2; }
   article .meta { margin: 23px 0 11px; word-spacing: 3px; }
-  .meta { color: var(--muted); }
   .meta strong { color: var(--accent); }
   article h2 { font-size: clamp(2.8rem, 4.8vw, 4.7rem); line-height: 1; letter-spacing: -.05em; font-weight: 500; }
   article p { font: 1.23rem/1.5 Georgia, serif; color: #46423e; margin-block: 13px 8px; text-wrap: pretty; }
@@ -109,15 +79,9 @@ const [lead, ...recent] = await getPosts();
   @media (max-width: 970px) {
     #writing { grid-template-columns: 1.28fr 1fr; }
     .art { aspect-ratio: 1.8; }
-    .byline { font-size: .65rem; }
   }
   @media (max-width: 780px) {
     #writing { display: block; padding-block: 24px 32px; }
-    .byline { justify-content: center; margin-top: 22px; }
-    .byline span:last-child, .rss span { display: none; }
-    h1 { margin: 14px 0 18px; font-size: 9.4vw; }
-    nav { font-size: .87rem; gap: 5vw; height: 46px; }
-    nav a { gap: 4px; }
     article { padding: 0 0 24px; }
     article h2 { font-size: 10.1vw; }
     article p { font-size: 1.08rem; }

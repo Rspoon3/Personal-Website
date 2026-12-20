@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import PostMeta from "../../components/PostMeta.astro";
 import TagList from "../../components/TagList.astro";
-import { getPosts } from "../../lib/blog";
+import { getPosts, formatDate } from "../../lib/blog";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -16,7 +16,7 @@ const { title, description, date, updated, tags, cover } = post.data;
 ---
 
 <BlogLayout
-  title={`${title} | Richard Witherspoon`}
+  title={`${title} | Richard Witherspoon III`}
   description={description}
   image={cover?.src}
   type="article"
@@ -24,29 +24,28 @@ const { title, description, date, updated, tags, cover } = post.data;
   modifiedTime={updated}
 >
   <article>
-    <header class="mb-10 space-y-4">
+    <header>
       <PostMeta post={post} />
-      <h1 class="text-4xl font-extrabold leading-tight">{title}</h1>
+      <h1>{title}</h1>
       <TagList tags={tags} />
     </header>
-
-    <div
-      class="prose dark:prose-invert max-w-none prose-a:text-orange-500 prose-img:rounded-lg prose-img:mx-auto prose-code:before:content-none prose-code:after:content-none"
-    >
+    <div class="prose max-w-none prose-img:mx-auto prose-code:before:content-none prose-code:after:content-none">
       <Content />
     </div>
-
-    {
-      updated && (
-        <p class="mt-12 text-sm text-gray-600 dark:text-gray-400">
-          Last updated{" "}
-          <time datetime={updated.toISOString()}>{updated.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>
-        </p>
-      )
-    }
+    {updated && <p class="meta">Last updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></p>}
+    <a class="jump" href="/blog">&larr; All posts</a>
   </article>
-
-  <p class="mt-12">
-    <a href="/blog" class="text-orange-500 hover:opacity-70 transition-opacity">&larr; All posts</a>
-  </p>
 </BlogLayout>
+
+<style>
+  article { max-width: 720px; margin-inline: auto; overflow-wrap: anywhere; }
+  header { border-bottom: 1px solid var(--rule); margin-bottom: 28px; padding-bottom: 22px; }
+  h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 500; line-height: 1.03; margin-block: 14px; }
+  .prose {
+    --tw-prose-body: var(--ink); --tw-prose-headings: var(--ink); --tw-prose-links: var(--accent);
+    --tw-prose-bold: var(--ink); --tw-prose-code: var(--ink); --tw-prose-quote-borders: var(--accent);
+    font: clamp(1.08rem, 2vw, 1.22rem)/1.72 Georgia, serif;
+  }
+  .prose :global(iframe) { max-width: 100%; }
+  article > .meta, .jump { margin-top: 32px; }
+</style>

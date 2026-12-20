@@ -14,16 +14,16 @@ html:root {
   scroll-padding-top: 90px;
   -webkit-font-smoothing: antialiased;
 }
-* { box-sizing: border-box; }
-body, h1, h2, h3, p, figure, ul { margin: 0; }
+.meta {
+  font: 500 .74rem/1.45 "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
 h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance; }
+.heading h1 { font-size: clamp(2.4rem, 4vw, 3.7rem); font-weight: 500; overflow-wrap: anywhere; }
 h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); font-weight: 600; }
-ul { padding: 0; list-style: none; }
-a { color: inherit; text-decoration: none; }
-button, input { font: inherit; color: inherit; }
-button { cursor: pointer; background: none; border: 0; padding: 0; }
-img, svg { display: block; }
-img { max-width: 100%; height: auto; }
+button { cursor: pointer; }
 svg[data-icon] { flex-shrink: 0; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }

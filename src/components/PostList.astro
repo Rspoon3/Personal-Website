@@ -1,47 +1,49 @@
 ---
-import { Image } from "astro:assets";
 import type { BlogPost } from "../lib/blog";
+import StoryArt from "./home/StoryArt.astro";
 import PostMeta from "./PostMeta.astro";
 import TagList from "./TagList.astro";
 
-interface Props {
-  posts: BlogPost[];
-}
-
+interface Props { posts: BlogPost[] }
 const { posts } = Astro.props;
 ---
 
-{
-  posts.length === 0 ? (
-    <p class="text-gray-600 dark:text-gray-400">No posts yet. Check back soon!</p>
-  ) : (
-    <ul id="post-list" class="list-none p-0 m-0 space-y-12">
-      {posts.map((post) => (
-        <li data-post-id={post.id}>
-          <article class="space-y-3">
-            {post.data.cover && (
-              <a href={`/blog/${post.id}`} class="block">
-                <Image
-                  src={post.data.cover as ImageMetadata}
-                  alt={post.data.coverAlt}
-                  width={640}
-                  class="w-full rounded-lg"
-                />
-              </a>
-            )}
+{posts.length === 0 ? (
+  <p>No posts yet. Check back soon!</p>
+) : (
+  <ul id="post-list">
+    {posts.map(post => (
+      <li data-post-id={post.id}>
+        <article>
+          <div class="art"><StoryArt post={post} /></div>
+          <div>
             <PostMeta post={post} />
-            <h2 class="text-2xl font-bold leading-snug">
-              <a href={`/blog/${post.id}`} class="hover:text-orange-500 transition-colors">
-                {post.data.title}
-              </a>
-            </h2>
-            {post.data.description && (
-              <p class="text-gray-700 dark:text-gray-300">{post.data.description}</p>
-            )}
+            <h2><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
+            {post.data.description && <p>{post.data.description}</p>}
             <TagList tags={post.data.tags} />
-          </article>
-        </li>
-      ))}
-    </ul>
-  )
-}
+          </div>
+        </article>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  #post-list { border-top: 1px solid; }
+  li { border-bottom: 1px solid var(--rule); }
+  li:last-child { border-bottom: 0; }
+  article {
+    display: grid; grid-template-columns: 30% 1fr; align-items: center;
+    gap: clamp(24px, 3vw, 44px); padding-block: 32px; position: relative;
+  }
+  .art { aspect-ratio: 1.8; overflow: hidden; }
+  h2 { font-size: clamp(2rem, 3.1vw, 3rem); font-weight: 500; margin: 10px 0; }
+  h2 a::after { content: ""; position: absolute; inset: 0; }
+  h2 a:is(:hover, :focus-visible) { color: var(--accent); }
+  p { font: 1.12rem/1.5 Georgia, serif; color: #46423e; margin-bottom: 13px; text-wrap: pretty; }
+  @media (max-width: 780px) {
+    article { grid-template-columns: 1fr; gap: 18px; padding-block: 24px; }
+    .art { aspect-ratio: 2.2; }
+    p { font-size: 1.05rem; }
+  }
+</style>

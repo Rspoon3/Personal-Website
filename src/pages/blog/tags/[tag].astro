@@ -21,8 +21,10 @@ export async function getStaticPaths() {
 const { label, posts } = Astro.props;
 ---
 
-<BlogLayout title={`#${label} | Blog | Richard Witherspoon`}>
-  <p class="mb-2"><a href="/blog" class="text-orange-500 hover:opacity-70 transition-opacity">&larr; All posts</a></p>
-  <h1 class="text-4xl font-extrabold mb-12">#{label}</h1>
+<BlogLayout title={`#${label} | Writing | Richard Witherspoon III`}>
+  <div class="heading">
+    <h1>#{label}</h1>
+    <a class="jump" href="/blog">&larr; All posts</a>
+  </div>
   <PostList posts={posts} />
 </BlogLayout>

@@ -1,0 +1,52 @@
+---
+import { Icon } from "astro-icon/components";
+import { email } from "../lib/portfolio";
+import "@fontsource-variable/dm-sans";
+import "../styles/journal.css";
+
+const home = Astro.url.pathname === "/";
+const Title = home ? "h1" : "p";
+---
+<a class="skip" href="#main">Skip to content</a>
+<header id="top" class="wrap">
+  <div class="byline">
+    <span>iOS developer & engineering manager</span>
+    <span>Southern New Hampshire</span>
+  </div>
+  <Title class="name"><a href={home ? "#top" : "/"}>Richard Witherspoon III</a></Title>
+</header>
+<nav class="wrap" aria-label="Main">
+  <a href={home ? "#writing" : "/blog"} aria-current={home ? undefined : "page"}>Writing</a>
+  <a href={home ? "#apps" : "/#apps"}>Apps</a>
+  <a href={home ? "#about" : "/#about"}>About</a>
+  <a href={email}>Contact <Icon name="bi:arrow-up-right" /></a>
+  <a class="rss" href="/blog/rss.xml" aria-label="RSS feed"><Icon name="bi:rss-fill" /><span>RSS</span></a>
+</nav>
+
+<style>
+  .byline, nav, nav a { display: flex; align-items: center; }
+  .byline {
+    font: 500 .74rem/1.45 "Courier New", monospace; text-transform: uppercase; letter-spacing: .05em;
+  }
+  .byline { justify-content: space-between; margin-top: 28px; }
+  .name { font-family: var(--display); font-size: min(9.6vw, 8.1rem); text-align: center; font-weight: 500; letter-spacing: -.066em; margin: 2px 0 20px; line-height: 1; }
+  nav {
+    position: sticky; top: 0; z-index: 1; background: var(--paper);
+    border-block: 3px double var(--ink); border-bottom: 1px solid;
+    gap: clamp(22px, 3.5vw, 60px); height: 53px; font-weight: 650;
+  }
+  nav a { gap: 8px; }
+  nav a:hover, nav [aria-current] { color: var(--accent); }
+  .rss { margin-left: auto; font-size: .88rem; }
+  .rss :global(svg) { color: var(--accent); }
+  @media (max-width: 970px) {
+    .byline { font-size: .65rem; }
+  }
+  @media (max-width: 780px) {
+    .byline { justify-content: center; margin-top: 22px; }
+    .byline span:last-child, .rss span { display: none; }
+    .name { margin: 14px 0 18px; font-size: 9.4vw; }
+    nav { font-size: .87rem; gap: 5vw; height: 46px; }
+    nav a { gap: 4px; }
+  }
+</style>
