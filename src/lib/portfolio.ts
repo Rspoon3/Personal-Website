@@ -14,7 +14,7 @@ const labels: Record<string, string> = {
   "Fit Card": "Share your workouts as cards",
   Momentum: "Personalized workout feedback",
   "Time Cast": "A shared stopwatch for teams",
-  "Photo Ranker": "Pick your best shots side by side",
+  "Photo Ranker": "Rank photos and clean up your library",
   "Hot Takes": "Rate pop culture with a swipe",
   "Car Identifier: AI Scanner": "Identify a car from a photo",
   "Sync Spin": "Track your indoor rides",
@@ -29,7 +29,7 @@ const labels: Record<string, string> = {
   "NYAB Field Service": "Document service visits",
   "Body Insights": "Explore your Apple Health data",
   "Apple Card": "An interactive Wallet prototype",
-  "Math Flash": "Practice arithmetic with flashcards",
+  "Math Flash": "Practice mental math at your own pace",
 };
 
 const banners = import.meta.glob<{ default: ImageMetadata }>(
