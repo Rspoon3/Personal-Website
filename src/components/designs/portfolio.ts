@@ -46,6 +46,11 @@ const icons = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
+const banners = import.meta.glob<{ default: ImageMetadata }>(
+  "../../images/*/{device_promo_banner,promo_banner,promo,lightPhoneBanner,light_phone_banner,Promo_Landscape}.png",
+  { eager: true },
+);
+
 const lottery = {
   title: "The App Lottery",
   slug: "/app-lottery",
@@ -61,9 +66,12 @@ export const projects = [...apps, lottery].map(app => {
     .replace("primeNotPrime", "prime-not-prime")
     .replace("hot-takes/appIcon.png", "hot-takes/appIconLight.png");
   const placeholder = app.title !== "Apple Card" && path.includes("apple card/");
+  const banner = (app as { heroImage?: string }).heroImage?.replace(/^\.\.\/images\//, "../../images/");
   return {
     ...app,
     icon: placeholder ? undefined : icons[path]?.default,
+    /** The app's promo banner (3:2, with its name and tagline built in). */
+    hero: banner ? banners[banner]?.default : undefined,
     label: labels[app.title] ?? app.tagline,
     category: filters.find(category => categories[category].includes(app.title)) ?? "Other",
   };

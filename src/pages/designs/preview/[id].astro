@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import Page from "../../../components/designs/Page.astro";
-import { concepts } from "../../../components/designs/concepts";
+import { concepts, numberLabel } from "../../../components/designs/concepts";
 
 export function getStaticPaths() {
   return concepts.map(({ id }, index) => ({ params: { id }, props: { index } }));
@@ -16,9 +16,9 @@ const next = concepts[(index + 1) % concepts.length];
   <header>
     <a class="gallery" data-gallery href="/designs/" aria-label="All designs"><Icon name="bi:grid" /><span>All designs</span></a>
     <nav aria-label="Switch designs">
-      <a data-gallery aria-label={`Previous design, ${previous.name}`} href={`/designs/preview/${previous.id}/`}><Icon name="bi:chevron-left" /></a>
-      <a class="name" href={url} target="concept" title="Return to the design’s homepage">0{index + 1} · {name}</a>
-      <a data-gallery aria-label={`Next design, ${next.name}`} href={`/designs/preview/${next.id}/`}><Icon name="bi:chevron-right" /></a>
+      <a data-gallery data-step="-1" aria-label={`Previous design, ${previous.name}`} href={`/designs/preview/${previous.id}/`}><Icon name="bi:chevron-left" /></a>
+      <a class="name" href={url} target="concept" title="Return to the design’s homepage">{numberLabel(index)} · {name}</a>
+      <a data-gallery data-step="1" aria-label={`Next design, ${next.name}`} href={`/designs/preview/${next.id}/`}><Icon name="bi:chevron-right" /></a>
     </nav>
     <div class="actions">
       <button aria-label="Mobile preview" title="Mobile preview" aria-pressed="false"><Icon name="bi:phone" /></button>
@@ -26,20 +26,34 @@ const next = concepts[(index + 1) % concepts.length];
     </div>
   </header>
   <main id="main">
-    <iframe title={name} name="concept" src={url}></iframe>
+    <iframe title={name} name="concept" src={url} data-id={id}></iframe>
   </main>
 </Page>
 <script>
+  import { sets } from "../../../components/designs/concepts";
+
   const frame = document.querySelector("iframe")!;
   const toggle = document.querySelector("button")!;
   const galleryLinks = document.querySelectorAll<HTMLAnchorElement>("[data-gallery]");
+  const params = new URLSearchParams(location.search);
+  const group = sets.find(set => set.id === params.get("set") && set.items.some(item => item.id === frame.dataset.id));
+  if (group) {
+    const position = group.items.findIndex(item => item.id === frame.dataset.id);
+    document.querySelectorAll<HTMLAnchorElement>("[data-step]").forEach(link => {
+      const step = Number(link.dataset.step);
+      const target = group.items[(position + step + group.items.length) % group.items.length];
+      link.href = `/designs/preview/${target.id}/`;
+      link.setAttribute("aria-label", `${step < 0 ? "Previous" : "Next"} design, ${target.name}`);
+    });
+  }
   function renderSize(mobile: boolean) {
+    const search = [group && "set=" + group.id, mobile && "mobile"].filter(Boolean).join("&");
     toggle.setAttribute("aria-pressed", String(mobile));
     frame.classList.toggle("mobile", mobile);
-    galleryLinks.forEach(link => link.search = mobile ? "mobile" : "");
-    history.replaceState(null, "", mobile ? "?mobile" : location.pathname);
+    galleryLinks.forEach(link => link.search = search);
+    history.replaceState(null, "", search ? "?" + search : location.pathname);
   }
-  renderSize(new URLSearchParams(location.search).has("mobile"));
+  renderSize(params.has("mobile"));
   toggle.addEventListener("click", () => renderSize(!frame.classList.contains("mobile")));
 
   // External projects can disallow embedding in an iframe.

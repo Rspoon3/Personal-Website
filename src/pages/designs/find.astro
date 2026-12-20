@@ -1,0 +1,142 @@
+---
+import "@fontsource-variable/fraunces";
+import { Icon } from "astro-icon/components";
+import Page from "../../components/designs/Page.astro";
+import PortfolioSheets from "../../components/designs/PortfolioSheets.astro";
+import AppIcon from "../../components/designs/AppIcon.astro";
+import { email, project, projects } from "../../components/designs/portfolio";
+import { getPosts } from "../../lib/blog";
+import sky from "../../images/designs/clouds.webp";
+
+const posts = await getPosts();
+const favorites = ["Sync Spin", "Fit Card", "Plate-O", "Photo Ranker", "Hot Takes"].map(project);
+---
+<Page theme="find" title="Quick Find">
+  <img class="sky" src={sky.src} alt="" width={sky.width} height={sky.height} fetchpriority="high" />
+  <header class="wrap">
+    <nav aria-label="Main">
+      <button data-sheet="apps">Apps</button>
+      <button data-sheet="writing">Writing</button>
+      <button data-sheet="about">About</button>
+    </nav>
+    <a href={email}>Contact <Icon name="bi:arrow-up-right" /></a>
+  </header>
+  <main id="main">
+    <h1>Richard Witherspoon</h1>
+    <p>iOS developer & engineering manager</p>
+    <div role="search" class="finder">
+      <div class="box">
+        <Icon name="bi:search" />
+        <input type="search" placeholder="Search apps and writing" aria-label="Search apps and writing" autocomplete="off" aria-controls="matches" aria-keyshortcuts="Meta+k Control+k" />
+        <kbd>⌘ K</kbd>
+      </div>
+      <div class="results" hidden>
+        <div class="count" role="status"></div>
+        <ul id="matches">
+          {projects.map(app => (
+            <li data-terms={`${app.title} ${app.category} ${app.label} ${app.shortDescription}`.toLowerCase()}>
+              <a href={app.slug}><AppIcon app={app} /> {app.title} <small>App</small></a>
+            </li>
+          ))}
+          {posts.map(({ id, data }) => (
+            <li data-terms={`${data.title} ${data.tags.join(" ")} ${data.description ?? ""}`.toLowerCase()}>
+              <a href={`/blog/${id}`}><Icon name="bi:journal-text" /> {data.title} <small>Post</small></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <nav class="favorites" aria-label="Selected apps">
+      {favorites.map(app => <a href={app.slug}><AppIcon app={app} /><span>{app.title}</span></a>)}
+    </nav>
+  </main>
+  <PortfolioSheets />
+</Page>
+
+<script>
+  const field = document.querySelector<HTMLInputElement>(".box input")!;
+  const results = document.querySelector<HTMLElement>(".results")!;
+  const rows = [...results.querySelectorAll<HTMLLIElement>("li")];
+  const status = results.querySelector(".count")!;
+  function search() {
+    const query = field.value.trim().toLowerCase();
+    results.hidden = !query;
+    if (!query) return;
+    const terms = query.split(/\s+/);
+    let matches = 0;
+    rows.forEach(row => {
+      row.hidden = !terms.every(term => row.dataset.terms!.includes(term));
+      if (!row.hidden) matches++;
+    });
+    status.textContent = matches ? `${matches} result${matches === 1 ? "" : "s"}` : "No matches. Try a name or a topic like Swift.";
+  }
+  field.addEventListener("input", search);
+  field.addEventListener("focus", search);
+  document.addEventListener("keydown", event => {
+    if (document.querySelector("dialog[open]")) return;
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      field.focus();
+      field.select();
+    }
+  });
+  document.querySelector(".finder")!.addEventListener("keydown", (event: KeyboardEvent) => {
+    if (results.hidden) return;
+    const links = [...results.querySelectorAll<HTMLAnchorElement>("li:not([hidden]) a")];
+    const index = links.findIndex(link => link === document.activeElement);
+    if (event.key === "Escape") {
+      field.value = "";
+      field.focus();
+      search();
+    } else if (event.key === "Enter" && index === -1) {
+      links[0]?.click();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const next = event.key === "ArrowDown" ? index + 1 : index - 1;
+      (links[next] ?? field).focus();
+    }
+  });
+</script>
+
+<style>
+  :global(html.find) { --ink: #122f50; --muted: #435974; --accent: #124d90; --paper: #fbfdff; --display: "Fraunces Variable", Georgia, serif; }
+  :global(.find body) { min-height: 100svh; isolation: isolate; }
+  .sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; object-fit: cover; }
+  header, nav, header a, .box, .results a { display: flex; align-items: center; }
+  header { height: 90px; font-weight: 650; justify-content: space-between; }
+  nav { gap: clamp(18px, 3vw, 42px); }
+  header a { gap: 8px; }
+  header :is(button,a):hover { text-decoration: underline; text-underline-offset: 5px; }
+  main { text-align: center; padding: clamp(58px, 17svh, 220px) 5vw 100px; }
+  h1 { font-size: clamp(3rem, 6.3vw, 6.6rem); font-weight: 540; letter-spacing: -.07em; line-height: .99; }
+  main > p { margin-top: 18px; font-size: clamp(.98rem, 1.6vw, 1.28rem); font-weight: 500; letter-spacing: -.015em; }
+  .finder { margin: 42px auto 36px; width: min(100%, 680px); border-radius: 36px; background: white; box-shadow: 0 10px 35px #23608a24, 0 2px 4px #29567c1a; }
+  .finder:focus-within { box-shadow: 0 0 0 3px #5083ba, 0 8px 34px #23608a30; }
+  .box { gap: 18px; height: 72px; font-size: 22px; padding-inline: 25px; }
+  input { flex: 1; min-width: 0; outline: none; border: 0; font-size: 1.15rem; background: transparent; }
+  input::placeholder { color: #65738a; }
+  kbd { border: 1px solid #dbe0e9; border-radius: 8px; font: 600 .86rem "DM Sans Variable", sans-serif; padding: 4px 9px; color: #576780; }
+  .results { padding: 0 17px 20px; text-align: left; }
+  .count { border-top: 1px solid var(--rule); padding: 14px 12px; font-size: .9rem; color: var(--muted); }
+  .results a { --icon-size: 34px; padding: 10px 12px; border-radius: 14px; gap: 14px; font-weight: 630; }
+  .results a :global(svg) { width: 34px; font-size: 24px; }
+  .results a:hover, .results a:focus { background: #e9f5ff; }
+  small { margin-left: auto; font-weight: 500; color: var(--muted); }
+  .favorites { justify-content: center; gap: 2%; max-width: 640px; margin: auto; align-items: start; }
+  .favorites a { width: 18%; display: grid; justify-items: center; gap: 11px; font-size: .91rem; font-weight: 650; --icon-size: clamp(40px, 6vw, 62px); }
+  .favorites :global(.app-icon) { transition: transform .2s; box-shadow: 0 6px 12px #27436726; }
+  .favorites a:hover :global(.app-icon) { transform: translateY(-6px); }
+  @media (max-width: 660px) {
+    header { height: 64px; font-size: .9rem; }
+    main { padding-top: 13svh; }
+    h1 { font-size: 13.3vw; }
+    main > p { margin-top: 14px; }
+    .finder { margin-block: 28px; border-radius: 28px; }
+    .box { height: 56px; font-size: 18px; padding-inline: 18px; gap: 12px; }
+    .box input { font-size: 1rem; }
+    kbd { display: none; }
+    .results { padding-inline: 8px; }
+    .results a { font-size: .91rem; gap: 9px; }
+    .favorites a { font-size: .77rem; line-height: 1.25; --icon-size: 11vw; }
+  }
+</style>

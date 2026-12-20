@@ -1,0 +1,13 @@
+---
+import { Icon } from "astro-icon/components";
+import Sheet from "./Sheet.astro";
+import Directory from "./Directory.astro";
+import Writing from "./Writing.astro";
+import About from "./About.astro";
+---
+<Sheet id="apps" title="All apps"><Directory /></Sheet>
+<Sheet id="writing" title="Writing">
+  <Writing count={6} />
+  <a class="jump" href="/blog">Visit the blog <Icon name="bi:arrow-right" /></a>
+</Sheet>
+<Sheet id="about" title="Richard Witherspoon"><About portrait={false} /></Sheet>

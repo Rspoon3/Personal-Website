@@ -1,0 +1,165 @@
+---
+import { Icon } from "astro-icon/components";
+import Page from "../../components/designs/Page.astro";
+import AppIcon from "../../components/designs/AppIcon.astro";
+import StoryArt from "../../components/designs/StoryArt.astro";
+import About from "../../components/designs/About.astro";
+import { projects, email } from "../../components/designs/portfolio";
+import { getPosts, formatDate, readingTime } from "../../lib/blog";
+
+const posts = await getPosts();
+const number = (i: number) => String(i + 1).padStart(2, "0");
+---
+<Page theme="typeset" title="The Index">
+  <header>
+    <a class="name" href="#top">Richard Witherspoon</a>
+    <nav aria-label="Main">
+      <a href="#apps">Apps <sup>{projects.length}</sup></a>
+      <a href="#writing">Writing <sup>{posts.length}</sup></a>
+      <a href="#about">About</a>
+      <a class="mail" href={email} aria-label="Email Richard"><Icon name="bi:envelope-fill" /></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <h1>I make <em>apps</em>, write about <em>Swift</em> and manage <em>engineers</em>.</h1>
+      <p class="eyebrow">iOS developer & engineering manager at Fetch <Icon name="bi:asterisk" /> Southern New Hampshire</p>
+    </section>
+
+    <section id="apps" class="wrap" aria-labelledby="apps-title">
+      <h2 id="apps-title" class="label"><span>Apps</span><span>{projects.length} entries</span></h2>
+      <ul class="list">
+        {projects.map((app, i) => (
+          <li>
+            <a href={app.slug}>
+              <span class="n">{number(i)}</span>
+              <span class="mini"><AppIcon app={app} /></span>
+              <span class="t">{app.title}</span>
+              <span class="k">{app.category}</span>
+              <span class="peek" aria-hidden="true">
+                <AppIcon app={app} />
+                <b>{app.title}</b>
+                <span>{app.label}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="writing" class="wrap" aria-labelledby="writing-title">
+      <h2 id="writing-title" class="label"><span>Writing</span><a href="/blog">All posts <Icon name="bi:arrow-right" /></a></h2>
+      <ul class="list">
+        {posts.map(({ id, data, body }, i) => (
+          <li>
+            <a href={`/blog/${id}`}>
+              <span class="n">{number(i)}</span>
+              <span class="t">{data.title}</span>
+              <time class="k" datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+              <span class="peek post" aria-hidden="true">
+                <span class="art"><StoryArt post={posts[i]} /></span>
+                <span>{readingTime(body)}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="about" class="wrap" aria-labelledby="about-title">
+      <h2 id="about-title" class="label"><span>About</span></h2>
+      <p class="statement">
+        Since 2017 I’ve built apps for iPhone, iPad, Mac and Apple Watch. These days I split my time between
+        leading a team at <a href="https://fetch.com/">Fetch</a> and shipping my own projects on weekends.
+      </p>
+      <About portrait={false} />
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© {new Date().getFullYear()} Richard Witherspoon</span>
+    <a href="#top">Back to top <Icon name="bi:arrow-up" /></a>
+  </footer>
+</Page>
+
+<script>
+  // Let the floating preview follow the pointer.
+  const root = document.documentElement;
+  addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse") return;
+    root.style.setProperty("--mx", `${event.clientX}px`);
+    root.style.setProperty("--my", `${event.clientY}px`);
+  }, { passive: true });
+</script>
+
+<style>
+  :global(html.typeset) {
+    --paper: #0c0c0d; --ink: #f4f1ea; --muted: #8e8b84; --rule: #f4f1ea26; --accent: #d6ff3d; --display: "DM Sans Variable", sans-serif;
+    --width: 1320px; --radius: 8px; --mx: 50vw; --my: 50vh; color-scheme: dark;
+  }
+  header, nav, .label, .label a, footer, footer a, .list a { display: flex; align-items: center; }
+  header {
+    position: sticky; top: 0; z-index: 5; justify-content: space-between; padding: 0 var(--gutter); height: 66px;
+    background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule);
+  }
+  .name { font-weight: 700; letter-spacing: -.03em; }
+  nav { gap: clamp(16px, 3vw, 38px); font-weight: 600; font-size: .95rem; }
+  nav a:hover, .label a:hover, footer a:hover, .statement a { color: var(--accent); }
+  nav sup { font-size: .65em; color: var(--muted); margin-left: 2px; }
+  .mail { font-size: 1.15rem; }
+  .hero { padding-block: clamp(60px, 11vw, 150px) clamp(54px, 8vw, 110px); }
+  h1 { font-size: clamp(2.6rem, 8.2vw, 8.4rem); font-weight: 700; line-height: .95; letter-spacing: -.07em; max-width: 14.5em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero .eyebrow { display: flex; align-items: center; gap: 12px; margin-top: clamp(28px, 4vw, 54px); color: var(--muted); font-size: .8rem; flex-wrap: wrap; }
+  .hero .eyebrow :global(svg) { color: var(--accent); font-size: 1.4em; }
+  .label {
+    justify-content: space-between; padding-block: 16px; border-bottom: 1px solid var(--ink);
+    font: 650 .78rem var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  }
+  .label a { gap: 8px; }
+  section + section { margin-top: clamp(64px, 10vw, 130px); }
+  .list:has(a:hover) a:not(:hover), .list:has(a:focus-visible) a:not(:focus-visible) { opacity: .26; }
+  .list a {
+    gap: clamp(14px, 2.5vw, 36px); padding-block: clamp(10px, 1.4vw, 20px); border-bottom: 1px solid var(--rule); position: relative;
+    transition: opacity .2s, padding .25s, color .2s;
+  }
+  .list a:hover, .list a:focus-visible { color: var(--accent); padding-left: clamp(8px, 1.5vw, 22px); }
+  .n { font: 500 .8rem ui-monospace, monospace; color: var(--muted); width: 2.2em; flex-shrink: 0; }
+  .t { font-size: clamp(1.7rem, 5.6vw, 5rem); font-weight: 650; letter-spacing: -.06em; line-height: 1; text-wrap: balance; }
+  .k { margin-left: auto; text-align: right; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+  .mini { display: none; --icon-size: 40px; }
+  .peek {
+    position: fixed; z-index: 4; left: 0; top: 0; width: 270px; pointer-events: none; opacity: 0; scale: .92; display: flex; flex-direction: column; gap: 6px;
+    translate: min(calc(var(--mx) + 32px), calc(100vw - 300px)) clamp(76px, calc(var(--my) - 90px), calc(100vh - 250px));
+    padding: 20px; border-radius: 22px; background: #f4f1ea; color: #111; box-shadow: 0 24px 60px #000c;
+    transition: opacity .18s, scale .22s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .peek :global(.app-icon) { --icon-size: 96px; margin-bottom: 10px; }
+  .peek b { font-size: 1.3rem; letter-spacing: -.04em; line-height: 1.1; }
+  .peek span:not(.art), .peek.post span { font-size: .9rem; line-height: 1.35; color: #4a4741; }
+  .peek .art { display: block; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; margin-bottom: 6px; }
+  .peek.post { width: 300px; padding: 12px; }
+  a:hover .peek, a:focus-visible .peek { opacity: 1; scale: 1; }
+  .statement { font-size: clamp(1.6rem, 3.9vw, 3.6rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.08; padding-block: clamp(28px, 4vw, 52px); max-width: 24em; text-wrap: pretty; }
+  .statement a { text-decoration: underline; text-underline-offset: .12em; text-decoration-thickness: .06em; }
+  #about :global(.about) { padding-top: 12px; }
+  footer { justify-content: space-between; margin-top: clamp(64px, 9vw, 120px); padding-block: 28px; border-top: 1px solid var(--rule); font-size: .86rem; color: var(--muted); }
+  footer a { gap: 8px; font-weight: 650; color: var(--ink); }
+  @media (hover: none), (max-width: 760px) {
+    .peek { display: none; }
+    .list a:hover { padding-left: 0; }
+  }
+  @media (max-width: 760px) {
+    header { height: 58px; }
+    nav { gap: 15px; font-size: .86rem; }
+    nav sup { display: none; }
+    .name { font-size: .9rem; }
+    .list a { flex-wrap: wrap; row-gap: 4px; gap: 14px; }
+    .mini { display: grid; }
+    #apps .t { flex: 1; font-size: clamp(1.45rem, 7vw, 2.2rem); }
+    .k { order: 5; width: 100%; text-align: left; padding-left: calc(1.76rem + 14px); font-size: .78rem; margin: 0; }
+    #apps .k { padding-left: calc(1.76rem + 68px); }
+    #writing .t { flex: 1; font-size: clamp(1.45rem, 6.6vw, 2.2rem); }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import { Icon } from "astro-icon/components";
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<dialog id={id} class="sheet" aria-labelledby={`${id}-title`}>
+  <div class="bar">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <form method="dialog"><button aria-label={`Close ${title}`}><Icon name="bi:x-lg" /></button></form>
+  </div>
+  <div class="body"><slot /></div>
+</dialog>
+
+<script>
+  // Any element with data-sheet="<dialog id>" opens that sheet. Clicking the backdrop closes it.
+  document.addEventListener("click", event => {
+    const target = event.target as HTMLElement;
+    const opener = target.closest<HTMLElement>("[data-sheet]");
+    if (opener) {
+      const dialog = document.getElementById(opener.dataset.sheet!) as HTMLDialogElement;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      return;
+    }
+    if (target instanceof HTMLDialogElement && target.classList.contains("sheet")) {
+      const { left, top, right, bottom } = target.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) target.close();
+    }
+  });
+</script>
+
+<style>
+  :global(html:has(dialog[open])) { overflow: hidden; }
+  dialog {
+    --pad: clamp(20px, 4vw, 40px); padding: 0 var(--pad) 30px; width: min(780px, 96%); max-height: 88dvh;
+    background: var(--paper); color: var(--ink); border: none; border-radius: var(--radius); overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: #04071599; backdrop-filter: blur(6px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad); margin-inline: calc(-1 * var(--pad)); position: sticky; top: 0; z-index: 1; background: var(--paper); }
+  h2 { font-size: 1.6rem; }
+  form button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 50%; }
+</style>

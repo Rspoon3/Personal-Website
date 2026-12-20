@@ -1,0 +1,174 @@
+---
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import Page from "../../components/designs/Page.astro";
+import AppIcon from "../../components/designs/AppIcon.astro";
+import Sheet from "../../components/designs/Sheet.astro";
+import Directory from "../../components/designs/Directory.astro";
+import About from "../../components/designs/About.astro";
+import avatar from "../../images/home/avatar.png";
+import { filters, projects, project, links, email } from "../../components/designs/portfolio";
+import { getPosts, formatDate } from "../../lib/blog";
+
+const posts = await getPosts();
+const [latest, ...older] = posts;
+const loose = ["Fit Card", "Shotbot", "Plate-O", "Sync Spin", "Photo Ranker", "Hot Takes"].map(project);
+const folders = filters.map(name => ({
+  name,
+  id: `folder-${name.toLowerCase()}`,
+  apps: projects.filter(app => app.category === name),
+}));
+const github = links.find(link => link.name === "github")!;
+---
+<Page theme="homescreen" title="Home Screen">
+  <div class="status" aria-hidden="true">
+    <time id="clock">9:41</time>
+    <span><Icon name="bi:reception-4" /><Icon name="bi:wifi" /><Icon name="bi:battery-full" /></span>
+  </div>
+  <main id="main">
+    <section class="widgets" aria-label="Widgets">
+      <div class="widget intro">
+        <Image src={avatar} width={160} alt="Richard Witherspoon" loading="eager" />
+        <h1>Richard Witherspoon</h1>
+        <p>iOS developer & engineering manager at Fetch</p>
+      </div>
+      <a class="widget writing" href={`/blog/${latest.id}`}>
+        <span class="label"><Icon name="bi:journal-text" /> Writing</span>
+        <strong>{latest.data.title}</strong>
+        <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date)}</time>
+        <ul>
+          {older.slice(0, 2).map(post => <li>{post.data.title}</li>)}
+        </ul>
+      </a>
+      <button class="widget stats" data-sheet="all-apps">
+        <span class="label"><Icon name="bi:grid-fill" /> Projects</span>
+        <b>{projects.length}</b>
+        <span>and {posts.length} posts since 2017</span>
+      </button>
+    </section>
+
+    <ul class="grid" aria-label="Apps">
+      {loose.map(app => (
+        <li>
+          <a class="tile" href={app.slug}><AppIcon app={app} /><span>{app.title}</span></a>
+        </li>
+      ))}
+      {folders.map(({ name, id, apps }) => (
+        <li>
+          <button class="tile" data-sheet={id} aria-label={`${name} folder, ${apps.length} apps`}>
+            <span class="folder" aria-hidden="true">
+              {apps.slice(0, 9).map(app => <AppIcon app={app} />)}
+            </span>
+            <span>{name}</span>
+          </button>
+        </li>
+      ))}
+      <li>
+        <button class="tile" data-sheet="all-apps" aria-label="All apps">
+          <span class="folder all" aria-hidden="true"><Icon name="bi:search" /></span>
+          <span>All apps</span>
+        </button>
+      </li>
+    </ul>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </main>
+
+  <nav class="dock" aria-label="Dock">
+    <a href="/blog" aria-label="Blog" style="--c: #3ccf6c, #0e9a47"><Icon name="bi:journal-richtext" /></a>
+    <button data-sheet="about" aria-label="About me" style="--c: #8e9bb3, #4e5a73"><Icon name="bi:person-fill" /></button>
+    <a href={email} aria-label="Email" style="--c: #4cb4ff, #1a6df0"><Icon name="bi:envelope-fill" /></a>
+    <a href={github.href} aria-label="GitHub" style="--c: #3a3d46, #0d0e12"><Icon name="bi:github" /></a>
+  </nav>
+
+  {folders.map(({ name, id, apps }) => (
+    <Sheet id={id} title={name}>
+      <ul class="folder-apps">
+        {apps.map(app => (
+          <li><a href={app.slug}><AppIcon app={app} /><span>{app.title}</span></a></li>
+        ))}
+      </ul>
+    </Sheet>
+  ))}
+  <Sheet id="all-apps" title="All apps"><Directory /></Sheet>
+  <Sheet id="about" title="About me"><About portrait={false} /></Sheet>
+</Page>
+
+<script>
+  const clock = document.getElementById("clock")!;
+  const tick = () => clock.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/, "");
+  tick();
+  setInterval(tick, 20_000);
+</script>
+
+<style>
+  :global(html.homescreen) {
+    --paper: #f6f7fb; --accent: #1f6fe8; --width: 1000px; --radius: 22px;
+    background: radial-gradient(70% 55% at 15% 8%, #ff9f7a 0, transparent 70%),
+                radial-gradient(60% 60% at 90% 15%, #7a6cff 0, transparent 70%),
+                radial-gradient(80% 60% at 50% 100%, #1fb0c9 0, transparent 70%), #3b3fa3;
+    background-attachment: fixed;
+  }
+  .status, .status span, .dock, .dock a, .dock button, .label, .tile { display: flex; align-items: center; }
+  .status { justify-content: space-between; width: min(var(--width), 100% - 2 * var(--gutter)); margin: 0 auto; padding-top: 18px; color: white; font-weight: 650; font-size: .95rem; }
+  .status span { gap: 7px; font-size: 1.1rem; }
+  main { width: min(var(--width), 100% - 2 * var(--gutter)); margin: 0 auto; padding: 26px 0 150px; color: white; }
+  .widgets { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 22px; margin-bottom: 40px; }
+  .widget {
+    display: flex; flex-direction: column; min-width: 0; text-align: left; padding: 18px;
+    background: rgb(255 255 255 / .8); backdrop-filter: blur(24px) saturate(1.6); color: var(--ink);
+    border-radius: 28px; box-shadow: 0 8px 28px #1d1b5a30; transition: transform .2s;
+  }
+  a.widget:hover, button.widget:hover { transform: scale(1.02); }
+  .intro { aspect-ratio: 1; align-items: center; justify-content: center; text-align: center; }
+  .intro img { width: 34%; border-radius: 50%; margin-bottom: 10px; box-shadow: 0 0 0 3px white, 0 3px 10px #0003; }
+  h1 { font-size: 1.12rem; letter-spacing: -.03em; }
+  .intro p { font-size: .8rem; color: var(--muted); line-height: 1.3; margin-top: 4px; text-wrap: balance; }
+  .label { gap: 6px; font-size: .74rem; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; color: #20a54f; }
+  .writing strong { font-size: 1.22rem; line-height: 1.17; letter-spacing: -.03em; margin: 10px 0 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .writing time { font-size: .8rem; color: var(--muted); }
+  .writing ul { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 9px; font-size: .84rem; color: var(--muted); }
+  .writing li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.7; }
+  .stats { background: linear-gradient(160deg, #ffffffd9, #ffe8d6d9); }
+  .stats .label { color: #e8590c; }
+  .stats b { font: 700 4.4rem/1 var(--display); letter-spacing: -.07em; margin-top: auto; }
+  .stats span:last-child { font-size: .8rem; color: var(--muted); line-height: 1.3; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px 14px; justify-items: center; }
+  .tile { flex-direction: column; gap: 9px; width: 100%; max-width: 120px; font-size: .9rem; font-weight: 560; text-align: center; text-shadow: 0 1px 4px #0006; line-height: 1.15; --icon-size: clamp(64px, 8.4vw, 92px); }
+  .tile > span:last-child { overflow-wrap: anywhere; }
+  .tile :global(.app-icon), .folder { transition: transform .15s; border-radius: 23%; }
+  .tile:hover :global(.app-icon), .tile:hover .folder { transform: scale(1.08); }
+  .tile:active :global(.app-icon), .tile:active .folder { transform: scale(.94); }
+  .folder {
+    display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 6%; padding: 11%;
+    width: var(--icon-size); aspect-ratio: 1; background: rgb(255 255 255 / .28); backdrop-filter: blur(20px);
+    box-shadow: inset 0 0 0 1px #fff3;
+  }
+  .folder :global(.app-icon) { --icon-size: 100%; box-shadow: none; border-radius: 22%; }
+  .folder.all { place-items: center; font-size: 30px; }
+  .dots { display: flex; justify-content: center; gap: 9px; margin-top: 56px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #fff6; }
+  .dots i:first-child { background: white; }
+  .dock {
+    position: fixed; z-index: 3; left: 50%; bottom: 18px; translate: -50% 0; gap: clamp(14px, 2.6vw, 26px);
+    padding: 13px 18px; border-radius: 34px; background: rgb(255 255 255 / .26); backdrop-filter: blur(28px) saturate(1.5);
+    box-shadow: inset 0 0 0 1px #fff4, 0 10px 30px #1d1b5a30;
+  }
+  .dock a, .dock button {
+    justify-content: center; width: clamp(54px, 7vw, 66px); aspect-ratio: 1; border-radius: 23%; color: white; font-size: clamp(26px, 3.4vw, 33px);
+    background: linear-gradient(160deg, var(--c)); box-shadow: 0 2px 6px #0003; transition: transform .15s;
+  }
+  .dock a:hover, .dock button:hover { transform: translateY(-6px) scale(1.1); }
+  :global(.folder-apps) { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 26px 10px; }
+  .folder-apps a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: .84rem; font-weight: 600; line-height: 1.2; --icon-size: 68px; }
+  .folder-apps a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .widgets { grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 30px; }
+    .writing { grid-column: 1 / -1; order: 3; }
+    .grid { grid-template-columns: repeat(4, 1fr); gap: 26px 6px; }
+    .tile { font-size: .75rem; --icon-size: min(17vw, 70px); }
+    .stats b { font-size: 3.6rem; }
+    .dock { width: calc(100% - 28px); justify-content: space-around; bottom: 12px; padding: 12px 10px; gap: 0; }
+    .dock a, .dock button { width: min(16vw, 62px); }
+    .dots { margin-top: 38px; }
+  }
+</style>

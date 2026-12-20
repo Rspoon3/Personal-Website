@@ -1,0 +1,200 @@
+---
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import Page from "../../components/designs/Page.astro";
+import AppIcon from "../../components/designs/AppIcon.astro";
+import About from "../../components/designs/About.astro";
+import avatar from "../../images/home/avatar.png";
+import { projects, email } from "../../components/designs/portfolio";
+import { getPosts, formatDate, readingTime } from "../../lib/blog";
+
+const posts = await getPosts();
+const tones: Record<string, string> = { Fitness: "#bfe8c8", Tools: "#bcd9f5", Play: "#ffd0c0", Education: "#e0cdf5", Work: "#fbe8a6", Other: "#e6e6e6" };
+---
+<Page theme="scrapbook" title="Scrapbook">
+  <header class="wrap">
+    <a class="tape" href="#top"><span>Richard’s board</span></a>
+    <nav aria-label="Main">
+      <a href="#apps">Apps</a><a href="#writing">Writing</a><a href="#about">About</a>
+      <a class="tag" href={email}><Icon name="bi:envelope-fill" /> Say hello</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="top" aria-label="Introduction">
+      <figure class="card polaroid portrait">
+        <i class="washi"></i>
+        <Image src={avatar} width={400} alt="Richard Witherspoon" loading="eager" />
+        <figcaption>me, in New Hampshire</figcaption>
+      </figure>
+      <div class="card sticky">
+        <i class="pin"></i>
+        <h1>Hi, I’m Richard!</h1>
+        <p>I’m an iOS developer and engineering manager at <a href="https://fetch.com/">Fetch</a>. I make apps, write about Swift, and ride motorcycles.</p>
+      </div>
+      <div class="card index todo">
+        <i class="pin blue"></i>
+        <h2>Right now</h2>
+        <ul>
+          <li>Leading a team at Fetch</li>
+          <li>Building Apple apps since 2017</li>
+          <li>Writing about what I learn</li>
+          <li class="done">Won a $20k right-to-repair bounty</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="apps" aria-labelledby="apps-title">
+      <h2 class="strip" id="apps-title">Apps <small>{projects.length} pinned</small></h2>
+      <ul class="polaroids">
+        {projects.map(app => (
+          <li class="card polaroid" style={`--tone:${tones[app.category]}`}>
+            <a href={app.slug} draggable="false">
+              <i class="pin"></i>
+              <span class="photo"><AppIcon app={app} /></span>
+              <span class="cap">{app.title}</span>
+              <small>{app.label}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="writing" aria-labelledby="writing-title">
+      <h2 class="strip" id="writing-title">Writing <small>{posts.length} notes</small></h2>
+      <ul class="notes">
+        {posts.map(({ id, data, body }) => (
+          <li class="card index">
+            <a href={`/blog/${id}`} draggable="false">
+              <i class="pin red"></i>
+              <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+              <b>{data.title}</b>
+              <span>{readingTime(body)} →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="more" href="/blog">Open the whole notebook <Icon name="bi:arrow-right" /></a>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 class="strip" id="about-title">About</h2>
+      <div class="card pad"><i class="pin"></i><About portrait={false} /></div>
+    </section>
+    <p class="thanks">Thanks for stopping by! <small>(psst — you can drag things around.)</small></p>
+  </main>
+</Page>
+
+<script>
+  // Mouse-only dragging so touch scrolling still works.
+  if (matchMedia("(pointer: fine)").matches) {
+    let z = 10;
+    document.querySelectorAll<HTMLElement>(".card").forEach(card => {
+      let startX = 0, startY = 0, baseX = 0, baseY = 0, moved = false;
+      card.addEventListener("pointerdown", event => {
+        if (event.button !== 0) return;
+        startX = event.clientX; startY = event.clientY;
+        baseX = parseFloat(card.style.getPropertyValue("--dx")) || 0;
+        baseY = parseFloat(card.style.getPropertyValue("--dy")) || 0;
+        moved = false;
+        card.setPointerCapture(event.pointerId);
+        card.classList.add("held");
+        card.style.zIndex = String(++z);
+      });
+      card.addEventListener("pointermove", event => {
+        if (!card.hasPointerCapture(event.pointerId)) return;
+        const dx = event.clientX - startX, dy = event.clientY - startY;
+        if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+        if (moved) {
+          card.style.setProperty("--dx", `${baseX + dx}px`);
+          card.style.setProperty("--dy", `${baseY + dy}px`);
+        }
+      });
+      const release = () => card.classList.remove("held");
+      card.addEventListener("pointerup", release);
+      card.addEventListener("pointercancel", release);
+      card.addEventListener("click", event => { if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; } }, true);
+    });
+  }
+</script>
+
+<style>
+  :global(html.scrapbook) {
+    --paper: #c99f6b; --ink: #2c2118; --muted: #6a5646; --rule: #2c211822; --accent: #c2410c; --radius: 4px; --width: 1180px;
+    --hand: "Bradley Hand", "Marker Felt", "Segoe Print", "Comic Sans MS", cursive;
+    --display: var(--hand);
+    background:
+      radial-gradient(#00000022 1px, transparent 1.6px) 0 0 / 7px 7px,
+      radial-gradient(#ffffff2a 1px, transparent 1.7px) 3px 4px / 11px 11px,
+      radial-gradient(120% 90% at 50% 0, #d6ae7a, #b98856);
+    background-attachment: fixed;
+  }
+  :global(html.scrapbook body) { box-shadow: inset 0 0 0 10px #7a5230, inset 0 0 40px 12px #00000040; min-height: 100dvh; padding: 10px; }
+  header, nav, .tag, .more { display: flex; align-items: center; }
+  header { justify-content: space-between; padding-block: 26px 10px; flex-wrap: wrap; gap: 14px; }
+  .tape span { display: inline-block; padding: 8px 26px; font: 700 clamp(1.4rem, 3vw, 2.1rem) var(--hand); background: #f6e7b4cc; transform: rotate(-2deg); box-shadow: 0 2px 6px #0004; clip-path: polygon(2% 0, 100% 6%, 98% 100%, 0 94%); }
+  nav { gap: 10px; font: 700 1.15rem var(--hand); }
+  nav a { padding: 6px 14px; background: #fffaf0; transform: rotate(var(--r, 1deg)); box-shadow: 0 2px 4px #0004; transition: transform .15s; }
+  nav a:nth-child(2) { --r: -2deg; } nav a:nth-child(3) { --r: 1.5deg; }
+  nav a:hover { transform: rotate(0) translateY(-3px); }
+  .tag { gap: 8px; background: #ffe36e; }
+  .card {
+    position: relative; translate: var(--dx, 0) var(--dy, 0); rotate: var(--r, 0deg); background: #fffdf6;
+    box-shadow: 0 1px 2px #0003, 0 8px 16px #0000002e; transition: rotate .2s, box-shadow .2s, scale .2s;
+  }
+  .card:hover { rotate: 0deg; scale: 1.025; box-shadow: 0 2px 4px #0003, 0 16px 28px #0000003d; z-index: 3; }
+  .card.held { scale: 1.05; box-shadow: 0 22px 36px #00000055; transition: none; cursor: grabbing; }
+  @media (pointer: fine) { .card { cursor: grab; touch-action: pan-y; user-select: none; } }
+  .pin { position: absolute; z-index: 2; top: -9px; left: 50%; width: 18px; aspect-ratio: 1; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9d8a, #d62f1f 55%, #8d1409); box-shadow: 2px 4px 4px #0006; }
+  .pin.blue { background: radial-gradient(circle at 35% 30%, #9fd0ff, #2a6fd6 55%, #123a82); }
+  .pin.red { background: radial-gradient(circle at 35% 30%, #ffe08a, #e8a800 55%, #8d6200); }
+  .top { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: clamp(22px, 4vw, 54px); align-items: center; padding-block: clamp(30px, 5vw, 70px) 40px; }
+  .polaroid { padding: 14px 14px 16px; background: #fff; }
+  .portrait { --r: -3deg; max-width: 330px; justify-self: center; }
+  .portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: sepia(.18) contrast(1.05); }
+  .washi { position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; margin-left: -55px; rotate: -4deg; background: repeating-linear-gradient(45deg, #f4a8b8cc 0 8px, #fbd0daCC 8px 16px); }
+  figcaption, .cap { margin-top: 12px; font: 700 1.3rem var(--hand); text-align: center; }
+  .sticky { --r: 1.5deg; padding: 34px 30px 30px; background: #ffe36e; font-family: var(--hand); }
+  h1 { font: 800 clamp(2.4rem, 4.6vw, 3.9rem)/1 var(--hand); letter-spacing: -.02em; transform: rotate(-1deg); }
+  .sticky p { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.35; margin-top: 14px; }
+  .sticky a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 700; }
+  .index { background: #fffdf6 repeating-linear-gradient(transparent 0 27px, #7aa7d855 27px 28px); background-position: 0 38px; border-top: 3px solid #e56a6a; }
+  .todo { --r: -1.8deg; padding: 22px 24px 24px 30px; }
+  .todo h2 { font: 800 1.9rem var(--hand); margin-bottom: 8px; }
+  .todo li { font: 1.15rem/28px var(--hand); list-style: "☐  "; margin-left: 1.4em; }
+  .todo li.done { text-decoration: line-through; list-style: "☑  "; color: var(--muted); }
+  .strip { display: inline-flex; align-items: baseline; gap: 12px; margin: clamp(46px, 7vw, 90px) 0 36px; padding: 6px 26px; background: #f6e7b4e6; font: 800 clamp(1.8rem, 3.4vw, 2.6rem) var(--hand); rotate: -1.2deg; box-shadow: 0 3px 6px #0004; clip-path: polygon(1% 0, 100% 5%, 99% 100%, 0 93%); }
+  .strip small { font-size: .5em; color: var(--muted); }
+  .polaroids { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 34px 26px; }
+  .polaroids .polaroid:nth-child(4n+1) { --r: -2.4deg; } .polaroids .polaroid:nth-child(4n+2) { --r: 1.6deg; }
+  .polaroids .polaroid:nth-child(4n+3) { --r: -.8deg; } .polaroids .polaroid:nth-child(4n) { --r: 2.6deg; }
+  .polaroid a { display: block; text-align: center; }
+  .photo { display: grid; place-items: center; aspect-ratio: 1; background: var(--tone); box-shadow: inset 0 0 18px #0002; --icon-size: 84px; }
+  .photo :global(.app-icon) { box-shadow: 0 6px 12px #0004; }
+  .cap { display: block; margin-top: 10px; line-height: 1.1; overflow-wrap: anywhere; }
+  .polaroid small { display: block; margin-top: 4px; font: 1rem/1.15 var(--hand); color: var(--muted); }
+  .notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 30px 28px; }
+  .notes .index:nth-child(odd) { --r: 1.2deg; } .notes .index:nth-child(even) { --r: -1.4deg; } .notes .index:nth-child(3n) { --r: .5deg; }
+  .notes a { display: flex; flex-direction: column; gap: 6px; min-height: 176px; padding: 22px 22px 18px 28px; font-family: var(--hand); }
+  .notes time { font-size: 1rem; color: var(--accent); font-weight: 700; }
+  .notes b { font-size: 1.55rem; line-height: 1.12; font-weight: 800; }
+  .notes span { margin-top: auto; color: var(--muted); font-size: 1.05rem; }
+  .more { gap: 8px; width: fit-content; margin: 34px 0 0 auto; padding: 6px 16px; background: #fffaf0; font: 700 1.2rem var(--hand); rotate: 1.5deg; box-shadow: 0 2px 5px #0004; }
+  .more:hover { rotate: 0deg; }
+  .pad { --r: -.5deg; padding: clamp(28px, 4vw, 54px); background: #fff9db repeating-linear-gradient(transparent 0 31px, #a8c4e855 31px 32px); border-left: 4px solid #e56a6a; }
+  .pad:hover { rotate: -.5deg; scale: 1; }
+  .thanks { text-align: center; font: 800 2rem var(--hand); padding-block: 70px 50px; transform: rotate(-1deg); }
+  .thanks small { display: block; font-size: 1rem; color: var(--muted); font-weight: 400; }
+  @media (max-width: 860px) {
+    .top { grid-template-columns: 1fr; }
+    .portrait { max-width: 260px; }
+    :global(html.scrapbook body) { padding: 6px; box-shadow: inset 0 0 0 6px #7a5230, inset 0 0 30px 8px #00000040; }
+  }
+  @media (max-width: 540px) {
+    .polaroids { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .polaroid { padding: 9px 9px 12px; }
+    .photo { --icon-size: 62px; }
+    .cap { font-size: 1.1rem; } .polaroid small { font-size: .88rem; }
+    nav { font-size: 1rem; }
+  }
+</style>
