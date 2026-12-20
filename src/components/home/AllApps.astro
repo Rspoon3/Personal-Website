@@ -29,6 +29,7 @@ import Directory from "./Directory.astro";
 <style>
   :global(html:has(dialog[open])) { overflow: hidden; }
   dialog {
+    margin: auto;
     padding: 0 clamp(20px, 4vw, 42px) 32px; width: min(890px, 96%); max-height: 88dvh;
     background: var(--paper); color: var(--ink); border: none; border-radius: var(--radius); overscroll-behavior: contain;
   }

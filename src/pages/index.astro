@@ -1,22 +1,151 @@
 ---
+import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
-import AboutMe from "../components/AboutMe.astro";
-import Accolades from "../components/Accolades.astro";
-import BlogSection from "../components/BlogSection.astro";
-import AppLotterySection from "../components/AppLotterySection.astro";
-import AppSection from "../components/AppSection.astro";
-import HomeFooter from "../components/HomeFooter.astro";
-import SupportSection from "../components/SupportSection.astro";
----
+import "@fontsource-variable/dm-sans";
+import "../styles/home.css";
+import StoryArt from "../components/home/StoryArt.astro";
+import AppIcon from "../components/home/AppIcon.astro";
+import AllApps from "../components/home/AllApps.astro";
+import About from "../components/home/About.astro";
+import Footer from "../components/home/Footer.astro";
+import { project, email } from "../lib/portfolio";
+import { getPosts, formatDate, readingTime } from "../lib/blog";
 
+const [lead, ...recent] = await getPosts();
+const picks = ["Shotbot", "Fit Card", "Plate-O", "Sync Spin"].map(project);
+---
 <Layout title="Richard Witherspoon">
-  <main>
-    <AboutMe />
-    <SupportSection />
-    <Accolades />
-    <BlogSection />
-    <AppLotterySection />
-    <AppSection />
-    <HomeFooter />
+  <Fragment slot="head">
+    <link rel="canonical" href={new URL("/", Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="Richard Witherspoon’s Blog" href="/blog/rss.xml" />
+  </Fragment>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="top" class="wrap">
+    <div class="byline">
+      <span>iOS developer & engineering manager</span>
+      <Icon name="bi:asterisk" />
+      <span>Southern New Hampshire</span>
+    </div>
+    <h1><a href="#top">Richard Witherspoon</a></h1>
+  </header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#writing">Writing</a>
+    <a href="#apps">Apps</a>
+    <a href="#about">About</a>
+    <a href={email}>Contact <Icon name="bi:arrow-up-right" /></a>
+    <a class="rss" href="/blog/rss.xml" aria-label="RSS feed"><Icon name="bi:rss-fill" /><span>RSS</span></a>
+  </nav>
+  <main class="wrap" id="main">
+    <section id="writing">
+      {lead && (
+        <article id="blog">
+          <a href={`/blog/${lead.id}`}>
+            <div class="art"><StoryArt post={lead} /></div>
+            <div class="meta"><strong>Latest</strong> / {formatDate(lead.data.date)} / {readingTime(lead.body)}</div>
+            <h2>{lead.data.title}</h2>
+            <p>{lead.data.description}</p>
+            <span class="jump">Read story <Icon name="bi:arrow-right" /></span>
+          </a>
+        </article>
+      )}
+      <aside>
+        <div class="heading">
+          <h2>More writing</h2>
+          <a class="jump" href="/blog">All posts <Icon name="bi:arrow-right" /></a>
+        </div>
+        {recent.slice(0, 3).map(post => (
+          <a class="story" href={`/blog/${post.id}`}>
+            <div>
+              <time class="meta" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              <h3>{post.data.title}</h3>
+            </div>
+            <div class="thumb"><StoryArt post={post} /></div>
+          </a>
+        ))}
+        <a class="archive" href="/blog/#post-search-input"><Icon name="bi:search" /> Search the archive</a>
+      </aside>
+    </section>
+    <section id="apps" class="section">
+      <div class="heading"><h2>From the workshop</h2><AllApps /></div>
+      <div class="picks">
+        {picks.map(app => (
+          <a href={app.slug}>
+            <AppIcon app={app} />
+            <div><h3>{app.title}</h3><p>{app.label}</p></div>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section class="section" id="about"><About /></section>
   </main>
+  <Footer />
 </Layout>
+
+<style>
+  .byline, nav, nav a, .picks a, .archive { display: flex; align-items: center; }
+  .byline, .meta {
+    font: 500 .74rem/1.45 "Courier New", monospace; text-transform: uppercase; letter-spacing: .05em;
+  }
+  .byline { display: grid; grid-template-columns: 1fr auto 1fr; margin-top: 28px; }
+  .byline :global(svg) { color: var(--accent); font-size: 26px; }
+  .byline span:last-child { text-align: right; }
+  h1 { font-size: min(10vw, 8.1rem); text-align: center; font-weight: 500; letter-spacing: -.066em; margin: 2px 0 20px; line-height: 1; }
+  nav {
+    position: sticky; top: 0; z-index: 1; background: var(--paper);
+    border-block: 3px double var(--ink); border-bottom: 1px solid;
+    gap: clamp(22px, 3.5vw, 60px); height: 53px; font-weight: 650;
+  }
+  nav a, .archive { gap: 8px; }
+  nav a:hover, .story:hover, .picks a:hover, article a:hover h2 { color: var(--accent); }
+  .rss { margin-left: auto; font-size: .88rem; }
+  .rss :global(svg) { color: var(--accent); }
+  #writing { padding-block: 38px; display: grid; grid-template-columns: 1.53fr 1fr; }
+  article { padding-right: clamp(28px, 3.1vw, 50px); }
+  .art { aspect-ratio: 2.2; }
+  article .meta { margin: 23px 0 11px; word-spacing: 3px; }
+  .meta { color: var(--muted); }
+  .meta strong { color: var(--accent); }
+  article h2 { font-size: clamp(2.8rem, 4.8vw, 4.7rem); line-height: 1; letter-spacing: -.05em; font-weight: 500; }
+  article p { font: 1.23rem/1.5 Georgia, serif; color: #46423e; margin-block: 13px 8px; text-wrap: pretty; }
+  aside { border-left: 1px solid var(--rule); padding-left: clamp(28px, 3.1vw, 50px); }
+  aside .heading { padding-bottom: 13px; border-bottom: 1px solid; margin: 0; }
+  aside h2 { font-size: 2rem; font-weight: 500; }
+  .story { display: grid; grid-template-columns: 1fr 25%; gap: 20px; align-items: center; padding-block: 24px; border-bottom: 1px solid var(--rule); }
+  h3 { font-size: clamp(1.38rem, 1.85vw, 1.78rem); font-weight: 550; letter-spacing: -.03em; text-wrap: pretty; }
+  .story h3 { margin-top: 6px; }
+  .thumb { aspect-ratio: 1; overflow: hidden; }
+  .archive { margin-top: 24px; width: fit-content; gap: 9px; font-size: .96rem; font-weight: 600; }
+  .archive:hover { text-decoration: underline; }
+  .section { border-top: 1px solid; padding-block: 38px 50px; }
+  .section h2 { font-weight: 500; }
+  .picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .picks a { gap: 15px; }
+  .picks p { font-size: .88rem; margin-top: 4px; color: var(--muted); }
+  @media (max-width: 970px) {
+    #writing { grid-template-columns: 1.28fr 1fr; }
+    .art { aspect-ratio: 1.8; }
+    .picks { grid-template-columns: repeat(2, 1fr); }
+    .byline { font-size: .65rem; }
+  }
+  @media (max-width: 780px) {
+    #writing { display: block; padding-block: 24px 32px; }
+    .byline { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+    .byline :global(svg) { order: -1; font-size: 17px; }
+    .byline span:last-child, .rss span { display: none; }
+    h1 { margin: 14px 0 18px; font-size: 10.7vw; }
+    nav { font-size: .87rem; gap: 5vw; height: 46px; }
+    nav a { gap: 4px; }
+    article { padding: 0 0 24px; }
+    article h2 { font-size: 10.1vw; }
+    article p { font-size: 1.08rem; }
+    article .meta { font-size: clamp(.6rem, 2.7vw, .7rem); margin-top: 18px; word-spacing: 0; }
+    aside { padding-left: 0; border: 0; }
+    .story { grid-template-columns: 1fr 86px; gap: 13px; padding-block: 18px; }
+    .picks { gap: 20px; }
+  }
+  @media (max-width: 500px) {
+    .picks { grid-template-columns: 1fr; }
+    .picks h3 { font-size: 1.5rem; }
+  }
+</style>

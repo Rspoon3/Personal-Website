@@ -1,10 +1,8 @@
 # Personal Website
 
-## Homepage designs
+## Homepage
 
-Run `npm run dev` and visit [the comparison gallery](http://localhost:4321/designs/). Browse all twenty designs or filter by groups of five. Open a design and use the arrows to cycle through the selection. The phone button switches to a 390px viewport. Clicking the design name returns to its homepage after following a link. The expand button opens the standalone design.
-
-The previews live under `src/pages/designs/`. They use the existing blog and app data and leave the current homepage at `/` unchanged. The gallery thumbnails in `public/designs/` are static captures at 1440 × 960 and 390 × 844, with the desktop captures scaled to 1080 × 720. Home Screen, Bento, Today and Streaming open their About and all-apps sheets with the shared `Sheet` component. Terminal and Messages respond to typed input or tappable suggestions, Scrapbook cards can be dragged with a mouse, and Desktop windows can be dragged by their title bars. [Artwork notes](src/images/designs/README.md) cover the Scenic Route, Workbench and Quick Find illustrations.
+The homepage features the newest published blog post and up to three recent stories. Edit the `picks` list in `src/pages/index.astro` to change the four featured apps. The searchable directory reads `src/json/apps.json`. Short descriptions, categories and The App Lottery are in `src/lib/portfolio.ts`.
 
 ## Blog
 

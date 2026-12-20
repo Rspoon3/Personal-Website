@@ -1,5 +1,5 @@
-import apps from "../../json/apps.json";
-import social from "../../json/footer_icons.json";
+import apps from "../json/apps.json";
+import social from "../json/footer_icons.json";
 
 export const email = social.find(({ name }) => name === "envelope-fill")!.href;
 export const links = social.map(link => ({
@@ -42,12 +42,7 @@ const labels: Record<string, string> = {
 };
 
 const icons = import.meta.glob<{ default: ImageMetadata }>(
-  ["../../images/**/*[iI]con*.png", "../../images/app-lottery/appIcon.svg"],
-  { eager: true },
-);
-
-const banners = import.meta.glob<{ default: ImageMetadata }>(
-  "../../images/*/{device_promo_banner,promo_banner,promo,lightPhoneBanner,light_phone_banner,Promo_Landscape}.png",
+  ["../images/**/*[iI]con*.png", "../images/app-lottery/appIcon.svg"],
   { eager: true },
 );
 
@@ -62,16 +57,13 @@ const lottery = {
 export const projects = [...apps, lottery].map(app => {
   // Some older projects have a missing icon or reuse Apple Card's placeholder.
   const path = app.icon
-    .replace(/^.*\/images\//, "../../images/")
+    .replace(/^.*\/images\//, "../images/")
     .replace("primeNotPrime", "prime-not-prime")
     .replace("hot-takes/appIcon.png", "hot-takes/appIconLight.png");
   const placeholder = app.title !== "Apple Card" && path.includes("apple card/");
-  const banner = (app as { heroImage?: string }).heroImage?.replace(/^\.\.\/images\//, "../../images/");
   return {
     ...app,
     icon: placeholder ? undefined : icons[path]?.default,
-    /** The app's promo banner (3:2, with its name and tagline built in). */
-    hero: banner ? banners[banner]?.default : undefined,
     label: labels[app.title] ?? app.tagline,
     category: filters.find(category => categories[category].includes(app.title)) ?? "Other",
   };

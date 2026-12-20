@@ -2,13 +2,12 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import avatar from "../../images/home/avatar.png";
-import { links } from "./portfolio";
-const { portrait = true } = Astro.props;
+import { links } from "../../lib/portfolio";
 ---
 <div class="about">
   <div>
     <div class="intro">
-      {portrait && <Image src={avatar} width={144} alt="Richard Witherspoon" />}
+      <Image src={avatar} width={144} alt="Richard Witherspoon" />
       <h2>About me</h2>
     </div>
     <p>

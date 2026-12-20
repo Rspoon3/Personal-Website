@@ -1,23 +1,13 @@
 ---
 import { Icon } from "astro-icon/components";
-import { filters, projects } from "./portfolio";
+import { filters, projects } from "../../lib/portfolio";
 import AppIcon from "./AppIcon.astro";
-
-const { library = false } = Astro.props;
 ---
-<div class="directory" class:list={{ library }} data-directory>
-  <div class="controls">
-    <label>
-      <Icon name="bi:search" />
-      <input type="search" aria-label="Search apps" placeholder="Search apps…" />
-    </label>
-    {library && (
-      <div class="views" role="group" aria-label="Layout">
-        <button aria-label="Grid view" aria-pressed="true"><Icon name="bi:grid-fill" /></button>
-        <button aria-label="List view" aria-pressed="false"><Icon name="bi:list-ul" /></button>
-      </div>
-    )}
-  </div>
+<div data-directory>
+  <label>
+    <Icon name="bi:search" />
+    <input type="search" aria-label="Search apps" placeholder="Search apps…" />
+  </label>
   <div class="filters" role="group" aria-label="Filter by category">
     {["All", ...filters].map((category, i) => (
       <button aria-pressed={i === 0 ? "true" : "false"} data-category={category}>{category}</button>
@@ -48,7 +38,6 @@ const { library = false } = Astro.props;
     const entries = directory.querySelectorAll<HTMLLIElement>("[data-group]");
     const status = directory.querySelector<HTMLElement>(".status")!;
     const reset = directory.querySelector<HTMLButtonElement>(".reset")!;
-    const views = directory.querySelectorAll<HTMLButtonElement>(".views button");
 
     function update(category = directory.querySelector<HTMLElement>('[data-category][aria-pressed="true"]')!.dataset.category) {
       const query = search.value.trim().toLowerCase();
@@ -68,24 +57,18 @@ const { library = false } = Astro.props;
       update("All");
       search.focus();
     });
-    views.forEach((button, index) => button.addEventListener("click", () => {
-      directory.classList.toggle("list", index === 1);
-      views.forEach(view => view.setAttribute("aria-pressed", String(view === button)));
-    }));
   }
 </script>
 
 <style>
-  .controls, label, .filters, .views, .views button, .entries a { display: flex; align-items: center; }
-  .controls { gap: 12px; justify-content: space-between; }
-  label, .views { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface, var(--paper)); }
-  label { min-width: 0; width: 100%; padding: 0 14px; gap: 10px; color: var(--muted); }
+  label, .filters, .entries a { display: flex; align-items: center; }
+  label {
+    border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper);
+    padding: 0 14px; gap: 10px; color: var(--muted);
+  }
   label:focus-within { outline: 2px solid var(--accent); }
   input { background: transparent; border: none; outline: 0; width: 100%; min-width: 0; padding: 12px 0; color: var(--ink); }
   input::placeholder { color: var(--muted); }
-  .views { padding: 3px; }
-  .views button { height: 38px; width: 42px; border-radius: 9px; justify-content: center; color: var(--muted); font-size: 18px; }
-  .views [aria-pressed="true"] { background: var(--tint); color: var(--accent); }
   .filters { flex-wrap: wrap; gap: 6px; margin: 20px 0 24px; }
   .filters button { padding: 7px 14px; font-size: .9rem; font-weight: 600; border-radius: 24px; color: var(--muted); }
   .filters button:hover { background: var(--rule); }
@@ -97,27 +80,8 @@ const { library = false } = Astro.props;
   h3 { font: 680 1.05rem/1.25 "DM Sans Variable", sans-serif; letter-spacing: -.02em; }
   p { font-size: .89rem; color: var(--muted); line-height: 1.42; margin-top: 4px; }
   .status { margin-top: 22px; }
-  .library .entries { gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(206px, 100%), 1fr)); }
-  .library .entries a {
-    background: var(--surface); border-radius: 20px; border: 1px solid var(--rule);
-    padding: 23px; box-shadow: 0 3px 9px #15234204; position: relative;
-    transition: transform .2s, box-shadow .2s;
-  }
-  .library .entries a:hover { transform: translateY(-3px); box-shadow: 0 10px 20px #1e428610; }
-  .library .entries a:hover h3 { text-decoration: none; }
-  .library:not(.list) .entries a { flex-direction: column; align-items: start; gap: 20px; --icon-size: 62px; }
-  .library:not(.list) .entries a > :global(svg) { position: absolute; right: 20px; top: 22px; }
-  .library h3 { font-size: 1.16rem; }
-  .library.list .entries { grid-template-columns: 1fr; gap: 8px; }
-  .library.list a { padding: 14px 18px; }
   @media (max-width: 600px) {
     .filters { gap: 2px; margin-block: 12px 19px; }
     .filters button { font-size: .81rem; padding: 8px 9px; }
-    .library .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .library .entries a { padding: 16px; }
-    .library:not(.list) .entries a { --icon-size: 48px; gap: 14px; }
-    .library:not(.list) .entries a > :global(svg) { right: 14px; top: 16px; }
-    .library h3 { font-size: 1rem; overflow-wrap: anywhere; }
-    .library p { font-size: .81rem; }
   }
 </style>
