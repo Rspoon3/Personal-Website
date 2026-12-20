@@ -5,7 +5,7 @@ import avatar from "../../images/home/avatar.png";
 import { links } from "../../lib/portfolio";
 ---
 <div class="about">
-  <div>
+  <div id="about">
     <div class="intro">
       <Image src={avatar} width={144} alt="Richard Witherspoon" />
       <h2>About me</h2>
@@ -17,7 +17,7 @@ import { links } from "../../lib/portfolio";
       I studied electrical engineering and economics at RIT.
     </p>
     <p>
-      Outside of work I ride motorcycles, hike, work out, and spend time with my fiancé and our dog.
+      Outside of work I ride motorcycles, hike, work out, and spend time with my wife and our dog.
     </p>
     <div class="social">
       {links.map(link => (
@@ -37,6 +37,11 @@ import { links } from "../../lib/portfolio";
       <a href="https://www.youtube.com/watch?v=chPzslZKBhI">Follow-up <Icon name="bi:play-circle" /></a>
       <a href="https://www.youtube.com/watch?v=66j9dsPhAjE">Interview <Icon name="bi:play-circle" /></a>
     </div>
+    <h3>Web project</h3>
+    <p>
+      I also built <a href="/app-lottery">The App Lottery</a>, a website that
+      spotlights a randomly selected iOS app every Sunday.
+    </p>
     <h3 id="support">Support my work</h3>
     <p>
       Enjoy one of my apps? <a href="https://apps.apple.com/us/developer/richard-witherspoon/id1690898003">Leave a review</a>{" "}
@@ -50,6 +55,7 @@ import { links } from "../../lib/portfolio";
   .intro { display: flex; gap: 20px; align-items: center; }
   img { width: 68px; border-radius: 50%; background: var(--rule); }
   h3 { font-size: 1.45rem; font-weight: 600; }
+  p + h3 { margin-top: 32px; }
   p { margin-top: 14px; line-height: 1.7; color: var(--muted); }
   a { font-weight: 650; color: var(--accent); }
   p a, a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -59,5 +65,8 @@ import { links } from "../../lib/portfolio";
   .social { gap: 7px; margin-left: -10px; }
   .social a { display: grid; place-items: center; height: 42px; width: 42px; font-size: 20px; border-radius: 50%; }
   .social a:hover { background: var(--rule); }
-  @media (max-width: 800px) { .about { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) {
+    .about { grid-template-columns: 1fr; }
+    #about { order: 1; }
+  }
 </style>

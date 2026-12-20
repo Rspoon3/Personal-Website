@@ -2,7 +2,7 @@
 
 ## Homepage
 
-The homepage features the newest published blog post and up to three recent stories. Edit the `picks` list in `src/pages/index.astro` to change the four featured apps. The searchable directory reads `src/json/apps.json`. Short descriptions, categories and The App Lottery are in `src/lib/portfolio.ts`.
+The homepage features the newest published blog post and up to three recent stories. The first four apps in `src/json/apps.json` appear by default. Select **All apps** to see the full list in the same order. Short descriptions are in `src/lib/portfolio.ts`.
 
 ## Blog
 

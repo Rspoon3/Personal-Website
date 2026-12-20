@@ -7,15 +7,6 @@ export const links = social.map(link => ({
   label: ({ github: "GitHub", mastodon: "Mastodon", "twitter-x": "X", linkedin: "LinkedIn", "envelope-fill": "Email" })[link.name],
 }));
 
-const categories: Record<string, string[]> = {
-  Fitness: ["Sync Stairs", "Fit Card", "Momentum", "Sync Spin", "Body Insights", "Nutrition Injection"],
-  Tools: ["Time Cast", "Photo Ranker", "Car Identifier: AI Scanner", "Shotbot", "Apple Card", "The App Lottery"],
-  Play: ["Hot Takes", "Plate-O", "Prime Not Prime", "Cinematic"],
-  Education: ["Study Sets", "Math Flash"],
-  Work: ["Fetch", "EZMaxRequest", "EZMaxMobile", "NYAB Field Service"],
-};
-export const filters = Object.keys(categories);
-
 // Short labels for the compact directory. Keep the actual destinations in apps.json.
 const labels: Record<string, string> = {
   "Nutrition Injection": "Nutrition estimates on restaurant menus",
@@ -41,38 +32,13 @@ const labels: Record<string, string> = {
   "Math Flash": "Practice arithmetic with flashcards",
 };
 
-const icons = import.meta.glob<{ default: ImageMetadata }>(
-  ["../images/**/*[iI]con*.png", "../images/app-lottery/appIcon.svg"],
+const banners = import.meta.glob<{ default: ImageMetadata }>(
+  "../images/*/{device_promo_banner,promo_banner,promo,lightPhoneBanner,light_phone_banner,Promo_Landscape}.png",
   { eager: true },
 );
 
-const lottery = {
-  title: "The App Lottery",
-  slug: "/app-lottery",
-  icon: "/images/app-lottery/appIcon.svg",
-  tagline: "Discover a new iOS app every Sunday",
-  shortDescription: "Weekly indie app discovery for iOS developers",
-};
-
-export const projects = [...apps, lottery].map(app => {
-  // Some older projects have a missing icon or reuse Apple Card's placeholder.
-  const path = app.icon
-    .replace(/^.*\/images\//, "../images/")
-    .replace("primeNotPrime", "prime-not-prime")
-    .replace("hot-takes/appIcon.png", "hot-takes/appIconLight.png");
-  const placeholder = app.title !== "Apple Card" && path.includes("apple card/");
-  return {
-    ...app,
-    icon: placeholder ? undefined : icons[path]?.default,
-    label: labels[app.title] ?? app.tagline,
-    category: filters.find(category => categories[category].includes(app.title)) ?? "Other",
-  };
-});
-
-export type Project = (typeof projects)[number];
-
-export function project(title: string) {
-  const match = projects.find(app => app.title === title);
-  if (!match) throw new Error(`Unknown project: ${title}`);
-  return match;
-}
+export const projects = apps.map(app => ({
+  ...app,
+  hero: banners[app.heroImage].default,
+  label: labels[app.title] ?? app.tagline,
+}));

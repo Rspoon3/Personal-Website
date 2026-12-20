@@ -1,87 +1,61 @@
 ---
 import { Icon } from "astro-icon/components";
-import { filters, projects } from "../../lib/portfolio";
-import AppIcon from "./AppIcon.astro";
+import { projects } from "../../lib/portfolio";
+import { Image } from "astro:assets";
 ---
 <div data-directory>
-  <label>
-    <Icon name="bi:search" />
-    <input type="search" aria-label="Search apps" placeholder="Search apps…" />
-  </label>
-  <div class="filters" role="group" aria-label="Filter by category">
-    {["All", ...filters].map((category, i) => (
-      <button aria-pressed={i === 0 ? "true" : "false"} data-category={category}>{category}</button>
-    ))}
+  <div class="heading">
+    <h2>From the workshop</h2>
+    <button class="jump toggle" aria-controls="app-list" aria-expanded="false">
+      <span>All apps</span><Icon name="bi:chevron-down" />
+    </button>
   </div>
-  <ul class="entries">
+  <ul class="entries" id="app-list">
     {projects.map(app => (
-      <li data-group={app.category} data-keywords={`${app.title} ${app.category} ${app.label} ${app.shortDescription}`.toLowerCase()}>
+      <li>
         <a href={app.slug}>
-          <AppIcon app={app} />
+          <Image
+            src={app.hero}
+            alt=""
+            widths={[320, 560, 900, 1200]}
+            sizes="(max-width: 600px) 90vw, (max-width: 970px) 44vw, (max-width: 1310px) 21vw, 273px"
+          />
           <div>
             <h3>{app.title}</h3>
             <p>{app.label}</p>
           </div>
-          <Icon name={app.slug.startsWith("/") ? "bi:arrow-right" : "bi:arrow-up-right"} />
         </a>
       </li>
     ))}
   </ul>
-  <p class="status" role="status">{projects.length} projects</p>
-  <button class="reset jump" hidden>Clear filters <Icon name="bi:arrow-counterclockwise" /></button>
+  <p class="status" role="status">{projects.length} apps</p>
 </div>
 
 <script>
-  for (const directory of document.querySelectorAll<HTMLElement>("[data-directory]")) {
-    const search = directory.querySelector("input")!;
-    const filters = directory.querySelectorAll<HTMLButtonElement>("[data-category]");
-    const entries = directory.querySelectorAll<HTMLLIElement>("[data-group]");
-    const status = directory.querySelector<HTMLElement>(".status")!;
-    const reset = directory.querySelector<HTMLButtonElement>(".reset")!;
-
-    function update(category = directory.querySelector<HTMLElement>('[data-category][aria-pressed="true"]')!.dataset.category) {
-      const query = search.value.trim().toLowerCase();
-      let count = 0;
-      filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
-      entries.forEach(entry => {
-        entry.hidden = (category !== "All" && category !== entry.dataset.group) || !entry.dataset.keywords!.includes(query);
-        if (!entry.hidden) count++;
-      });
-      status.textContent = count ? `${count} project${count === 1 ? "" : "s"}` : "No matching apps.";
-      reset.hidden = count !== 0;
-    }
-    search.addEventListener("input", () => update());
-    filters.forEach(button => button.addEventListener("click", () => update(button.dataset.category)));
-    reset.addEventListener("click", () => {
-      search.value = "";
-      update("All");
-      search.focus();
-    });
-  }
+  const toggle = document.querySelector<HTMLButtonElement>('[aria-controls="app-list"]')!;
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.querySelector("span")!.textContent = expanded ? "Show less" : "All apps";
+  });
 </script>
 
 <style>
-  label, .filters, .entries a { display: flex; align-items: center; }
-  label {
-    border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper);
-    padding: 0 14px; gap: 10px; color: var(--muted);
-  }
-  label:focus-within { outline: 2px solid var(--accent); }
-  input { background: transparent; border: none; outline: 0; width: 100%; min-width: 0; padding: 12px 0; color: var(--ink); }
-  input::placeholder { color: var(--muted); }
-  .filters { flex-wrap: wrap; gap: 6px; margin: 20px 0 24px; }
-  .filters button { padding: 7px 14px; font-size: .9rem; font-weight: 600; border-radius: 24px; color: var(--muted); }
-  .filters button:hover { background: var(--rule); }
-  .filters [aria-pressed="true"], .filters [aria-pressed="true"]:hover { color: var(--paper); background: var(--accent); }
-  .entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 0 28px; }
-  .entries a { gap: 15px; padding: 18px 0; border-top: 1px solid var(--rule); height: 100%; }
-  .entries a:hover h3 { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-  .entries a > :global(svg) { margin-left: auto; font-size: 15px; color: var(--muted); }
-  h3 { font: 680 1.05rem/1.25 "DM Sans Variable", sans-serif; letter-spacing: -.02em; }
-  p { font-size: .89rem; color: var(--muted); line-height: 1.42; margin-top: 4px; }
+  h2 { font-weight: 500; }
+  .toggle[aria-expanded=true] :global(svg) { transform: rotate(180deg); }
+  [data-directory]:has([aria-expanded=false]) :is(.status, li:nth-child(n+5)) { display: none; }
+  .entries { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
+  .entries a { display: block; height: 100%; }
+  .entries img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 6px; margin-bottom: 13px; }
+  .entries a:hover { color: var(--accent); }
+  h3 { font-size: clamp(1.38rem, 1.85vw, 1.78rem); font-weight: 550; letter-spacing: -.03em; text-wrap: pretty; }
+  p { font-size: .88rem; color: var(--muted); margin-top: 4px; }
   .status { margin-top: 22px; }
+  @media (max-width: 970px) {
+    .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  }
   @media (max-width: 600px) {
-    .filters { gap: 2px; margin-block: 12px 19px; }
-    .filters button { font-size: .81rem; padding: 8px 9px; }
+    .entries { grid-template-columns: 1fr; }
+    h3 { font-size: 1.5rem; }
   }
 </style>
