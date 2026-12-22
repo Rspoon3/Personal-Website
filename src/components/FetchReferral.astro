@@ -1,0 +1,24 @@
+---
+// Referral section shown at the bottom of every post tagged "Fetch Rewards".
+// The post page adds it automatically, inside the .prose block, so don't repeat it
+// in the markdown and don't add typography styles here.
+import { Image } from "astro:assets";
+import qrCode from "../images/fetch/referral-qr-code.png";
+
+const referralURL = "https://referral.fetch.com/vvv3/share?code=RICKY%21";
+const inviteCode = "RICKY!";
+---
+
+<section class="referral">
+  <h3>Not on Fetch yet?</h3>
+  <p>
+    If you haven't tried Fetch, you can <a href={referralURL}>join with my referral link</a>, or use
+    the invite code <strong>{inviteCode}</strong> when you sign up.
+  </p>
+  <Image
+    src={qrCode}
+    alt="QR code for my Fetch referral link, with the Fetch dog logo in the center"
+    width={qrCode.width}
+    height={qrCode.height}
+  />
+</section>
