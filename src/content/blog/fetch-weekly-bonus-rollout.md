@@ -5,7 +5,6 @@ date: 2026-12-08
 tags: ["Fetch Rewards"]
 cover: ./images/weekly-bonus-hero.png
 coverAlt: "Three iPhones side by side showing Weekly Bonus: a countdown screen reading Get your bonus now with a Flip card button, five face-down cards under Choose a card, and a revealed 500 receipt bonus with a Snap a receipt button"
-draft: true
 ---
 
 ![Three iPhones side by side showing Weekly Bonus: a countdown screen reading Get your bonus now with a Flip card button, five face-down cards under Choose a card, and a revealed 500 receipt bonus with a Snap a receipt button](./images/weekly-bonus-hero.png)
