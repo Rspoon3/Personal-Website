@@ -1,0 +1,342 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  appIcon: ImageMetadata;
+  /** Parsed in the visitor's local time when it has no offset, e.g. "2027-01-01T00:00:00". */
+  deadline: string;
+}
+
+const { appIcon, deadline } = Astro.props;
+const rings = [0.73, 0.77, 0.96, 1, 1.04].map(ratio => Math.round(190 * ratio * 10) / 10);
+const units = ["Days", "Hours", "Minutes", "Seconds"];
+---
+
+<!--
+  A live-code version of the in-app clock intro (ClockSequence / ClockReveal in the PhotoRanker project).
+  Cue times in seconds: words 0–11, reveal 11, shine 11.2–13.1, label 11.75, digits cascade in 14.45–14.9, unit labels 15–15.6,
+  then the seconds tick from 15.65 once a second, matching the tick sounds in the audio.
+-->
+<section class="countdown" data-countdown={deadline} aria-label="Collaborative ranking is coming to Photo Ranker in 2027">
+  <p class="sr-only">Collaborative ranking is coming to Photo Ranker in 2027.</p>
+
+  <div class="words" aria-hidden="true">
+    <span>Collaborative ranking</span>
+    <span>is coming to</span>
+    <span>Photo Ranker in 2027</span>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="dial">
+      <svg viewBox="-300 -176 600 400" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="cc-glow">
+            <stop offset="0" stop-color="#92ffa6" stop-opacity=".46" />
+            <stop offset=".45" stop-color="#92ffa6" stop-opacity=".1" />
+            <stop offset="1" stop-color="#92ffa6" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="cc-core">
+            <stop offset="0" stop-color="#92ffa6" stop-opacity=".48" />
+            <stop offset="1" stop-color="#92ffa6" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="cc-rim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#92ffa6" stop-opacity="0" />
+            <stop offset=".25" stop-color="#92ffa6" stop-opacity=".45" />
+            <stop offset=".5" stop-color="#92ffa6" stop-opacity="0" />
+            <stop offset=".75" stop-color="#92ffa6" stop-opacity=".55" />
+            <stop offset="1" stop-color="#92ffa6" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <g class="glows">
+          <circle cx="-158" cy="0" r="110" fill="url(#cc-glow)" />
+          <circle cx="158" cy="0" r="110" fill="url(#cc-glow)" />
+        </g>
+        {rings.map(r => (
+          <>
+            <circle r={r} fill="none" stroke="#000" stroke-opacity=".82" stroke-width={r * 0.04} />
+            <circle r={r} fill="none" stroke="url(#cc-rim)" stroke-width="1.2" />
+          </>
+        ))}
+        {Array.from({ length: 24 }, (_, i) => (
+          <rect x="-3.4" y="-180" width="6.8" height="34" fill="#000" fill-opacity=".78" transform={`rotate(${i * 15})`} />
+        ))}
+        <circle cy="-51" r="97" fill="url(#cc-core)" />
+      </svg>
+    </div>
+
+    <div class="content">
+      <div class="icon">
+        <div class="clip">
+          <Image src={appIcon} width={176} alt="" loading="eager" />
+          <span class="shine"></span>
+        </div>
+      </div>
+      <p class="label">Photo Ranker</p>
+      <div class="readout">
+        {units.map((unit, i) => (
+          <>
+            {i > 0 && <span class="colon" style={`--i:${3 * i - 1}`}>:</span>}
+            <div class="cell">
+              <span class="num" data-unit={unit.toLowerCase()}>
+                <span class="ch" style={`--i:${3 * i}`}>0</span><span class="ch" style={`--i:${3 * i + 1}`}>0</span>
+              </span>
+              <span class="unit">{unit}</span>
+            </div>
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <noscript><style>.countdown .words { display: none; } .countdown :is(.stage, .label, .ch, .colon, .unit) { opacity: 1; }</style></noscript>
+
+  <audio src="/audio/photo-ranker-countdown.m4a" preload="none"></audio>
+
+  <button class="control sound" type="button" aria-pressed="true" aria-label="Mute">
+    <Icon class="on" name="bi:volume-up-fill" />
+    <Icon class="off" name="bi:volume-mute-fill" />
+  </button>
+  <button class="control replay" type="button" aria-label="Replay the animation">
+    <Icon name="bi:arrow-repeat" />
+  </button>
+</section>
+
+<style>
+  .countdown {
+    --green: 146, 255, 166;
+    position: relative; overflow: hidden; isolation: isolate;
+    height: clamp(340px, 36vw, 440px); margin-top: clamp(16px, 2vw, 28px);
+    background: #000; color: #fff;
+    font-family: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+    font-stretch: condensed;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+
+  /* Words */
+  .words {
+    position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
+    gap: clamp(10px, 1.6vw, 18px); padding-inline: 22px; text-align: center;
+    font-size: clamp(15px, 2.1vw, 23px); font-weight: 500; letter-spacing: .17em;
+  }
+  .words span { opacity: 0; }
+
+  /* Reveal */
+  .stage { position: absolute; inset: 0; opacity: 0; }
+  .dial { position: absolute; inset: 0; background: radial-gradient(circle at 50% 44%, #030d08, #000 70%); }
+  .dial svg { width: 100%; height: 100%; display: block; transform: scale(1.12); }
+  .content {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: clamp(10px, 1.4vw, 16px); text-shadow: 0 0 6px #000;
+  }
+  /* The source icon is a full-bleed square, so round the image itself and clip with clip-path as well:
+     overflow + border-radius alone leaks square corners in Safari once a child blends or animates. */
+  .icon {
+    position: relative; border-radius: 22.4%; transform: scale(1.16);
+    width: clamp(78px, 9vw, 112px); aspect-ratio: 1;
+    filter: drop-shadow(0 0 11px rgb(152 255 190 / .3));
+  }
+  .clip { position: absolute; inset: 0; overflow: hidden; border-radius: 22.4%; clip-path: inset(0 round 22.4%); }
+  .icon :global(img) { width: 100%; height: 100%; display: block; border-radius: 22.4%; }
+  .shine {
+    position: absolute; top: -30%; bottom: -30%; width: 55%; left: -55%; rotate: 22deg;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent);
+    mix-blend-mode: screen; opacity: 0;
+  }
+  .label {
+    margin: 0; font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; letter-spacing: .18em; opacity: 0;
+  }
+  .readout {
+    display: flex; align-items: flex-start; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .cell { display: grid; justify-items: center; min-width: clamp(54px, 6.6vw, 80px); }
+  .num { font-size: clamp(30px, 4vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: .04em; }
+  .ch, .colon { opacity: 0; }
+  .colon { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.2; font-weight: 500; opacity: .9; }
+  .unit {
+    margin-top: 2px; font-size: clamp(8px, .9vw, 11px); font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; opacity: 0;
+  }
+
+  .control {
+    position: absolute; top: 8px; display: grid; place-items: center;
+    width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 18px;
+    opacity: .45; cursor: pointer; transition: opacity .2s;
+  }
+  .control:hover, .control:focus-visible { opacity: .9; }
+  .replay { right: 8px; }
+  .sound { left: 8px; }
+  .sound :global(.on), .sound[aria-pressed="true"] :global(.off) { display: none; }
+  .sound[aria-pressed="true"] :global(.on) { display: block; }
+  .sound[aria-pressed="true"] { opacity: .9; }
+
+  /* Timeline */
+  .playing .words span { animation: fade-in 1.5s ease-out both; }
+  .playing .words span:nth-child(2) { animation-delay: 2.58s; }
+  .playing .words span:nth-child(3) { animation-delay: 5.16s; }
+  .playing .words { animation: fade-out 3.02s linear 7.8s both; }
+  .playing .stage { animation: fade-in .7s linear 11s both; }
+  .playing .dial svg { animation: zoom 9s linear 11s both; }
+  .playing .icon { animation: settle 9s linear 11s both; }
+  .playing .shine { animation: sweep 1.9s ease-in-out 11.2s both; }
+  .playing .label { animation: fade-in .93s linear 11.75s both; }
+  /* Digits cascade in left to right, one character every 25 ms, like the video. */
+  .playing .ch, .playing .colon { animation: fade-in .2s linear calc(14.45s + var(--i) * .025s) both; }
+  .playing .unit { animation: fade-in .6s linear 15s both; }
+
+  /* Skipped intro: reduced motion, or no script. */
+  .done .words { display: none; }
+  .done .stage, .done .label, .done .ch, .done .colon, .done .unit { opacity: 1; }
+  .done .icon { transform: none; }
+  .done .dial svg { transform: none; }
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+  @keyframes settle { from { transform: scale(1.16); } to { transform: scale(1); } }
+  @keyframes sweep { from { left: -55%; opacity: 1; } to { left: 120%; opacity: 1; } }
+
+  @media (max-width: 780px) { .countdown { height: clamp(320px, 84vw, 400px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .words { display: none; }
+    .stage, .label, .ch, .colon, .unit { opacity: 1; }
+    .icon, .dial svg { transform: none; }
+    .playing .words, .playing .words span, .playing .stage, .playing .dial svg, .playing .icon, .playing .shine,
+    .playing .label, .playing .ch, .playing .colon, .playing .unit { animation: none; }
+    .control { display: none; }
+  }
+</style>
+
+<script>
+  const pad = (value: number) => String(value).padStart(2, "0");
+
+  // How late the sound is heard compared with the audio clock, in ms. Raise it if the visuals show before the
+  // sound, lower it (it can go negative) if the sound comes before the visuals.
+  const AUDIO_LATENCY_MS = 0;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-countdown]")) {
+    const deadline = new Date(root.dataset.countdown ?? "").getTime();
+    const fields = {
+      days: root.querySelector<HTMLElement>('[data-unit="days"]'),
+      hours: root.querySelector<HTMLElement>('[data-unit="hours"]'),
+      minutes: root.querySelector<HTMLElement>('[data-unit="minutes"]'),
+      seconds: root.querySelector<HTMLElement>('[data-unit="seconds"]'),
+    };
+
+    // The shown value is always the whole seconds left (rounded up).
+    const render = () => {
+      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      const values = { days: Math.floor(left / 86400), hours: Math.floor(left / 3600) % 24, minutes: Math.floor(left / 60) % 60, seconds: left % 60 };
+      for (const [unit, element] of Object.entries(fields)) {
+        const text = pad(Math.min(99, values[unit as keyof typeof values]));
+        const chars = element?.children;
+        if (chars?.[0] && chars[0].textContent !== text[0]) chars[0].textContent = text[0];
+        if (chars?.[1] && chars[1].textContent !== text[1]) chars[1].textContent = text[1];
+      }
+    };
+
+    // Outside the intro the digits follow the wall clock. During the intro they hold still until the first tick
+    // sound (15.65 s) and then change on every tick, so the digits move exactly when the ticks are heard.
+    const FIRST_TICK_MS = 15650;
+    const INTRO_END_MS = 20000;
+    let intro = 0;
+    const wall = () => {
+      if (!intro) render();
+      setTimeout(wall, 1000 - (Date.now() % 1000));
+    };
+    wall();
+    const followIntro = () => {
+      const run = ++intro;
+      render();
+      let lastTick = -1;
+      const step = () => {
+        if (run !== intro) return;
+        const reference = root.getAnimations({ subtree: true }).find(animation => (animation as CSSAnimation).animationName === "zoom");
+        const time = Number(reference?.currentTime ?? 0);
+        if (reference && (reference.playState === "finished" || time >= INTRO_END_MS)) {
+          intro = 0;
+          render();
+          return;
+        }
+        const tick = time >= FIRST_TICK_MS ? Math.floor((time - FIRST_TICK_MS) / 1000) : -1;
+        if (tick !== lastTick) {
+          lastTick = tick;
+          if (tick >= 0) render();
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const audio = root.querySelector("audio");
+    const sound = root.querySelector<HTMLButtonElement>(".sound");
+    // Sound is on by default. Browsers block autoplay with sound until the visitor has interacted with the page,
+    // so when play() is rejected we fall back to silent and the button shows muted.
+    let soundOn = true;
+
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const play = () => {
+      root.classList.remove("playing", "done");
+      void root.offsetWidth;
+      root.classList.add("playing");
+      followIntro();
+    };
+    // While sound plays, the audio clock is the master: every animation is held to it so the reveal lands
+    // with the sound however long the audio took to start, and the two can't drift apart.
+    let syncing = 0;
+    const syncToAudio = () => {
+      const run = ++syncing;
+      const step = () => {
+        if (run !== syncing || !audio || !soundOn || audio.paused || audio.ended) return;
+        const target = audio.currentTime * 1000 - AUDIO_LATENCY_MS;
+        for (const animation of root.getAnimations({ subtree: true })) {
+          if (Math.abs(Number(animation.currentTime) - target) > 40) animation.currentTime = target;
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const playWithSound = async () => {
+      syncing++;
+      if (!audio || !soundOn) return play();
+      audio.currentTime = 0;
+      try {
+        await audio.play();
+      } catch {
+        setSound(false);
+      }
+      play();
+      if (soundOn) syncToAudio();
+    };
+    const setSound = (on: boolean) => {
+      soundOn = on;
+      sound?.setAttribute("aria-pressed", String(on));
+      sound?.setAttribute("aria-label", on ? "Mute" : "Play with sound");
+      if (!on) {
+        syncing++;
+        audio?.pause();
+      }
+    };
+
+    if (reduceMotion) {
+      root.classList.add("done");
+    } else {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        void playWithSound();
+      }, { threshold: 0.35 });
+      observer.observe(root);
+    }
+    root.querySelector(".replay")?.addEventListener("click", playWithSound);
+    // Turning sound on restarts from the top, because the audio has to start with the first cue.
+    sound?.addEventListener("click", () => {
+      setSound(!soundOn);
+      if (soundOn) playWithSound();
+    });
+  }
+</script>

@@ -1,5 +1,6 @@
 ---
 import AppLanding from "../../layouts/AppLanding.astro";
+import CollaborationCountdown from "../../components/CollaborationCountdown.astro";
 import heroImage from "../../images/photo-ranker/heroImage.png";
 import appIcon from "../../images/photo-ranker/appIcon.png";
 
@@ -44,4 +45,6 @@ const features = [
   features={features}
   tint="#eac9dc"
   offerCodesLink="/photo-ranker/offer-codes"
-/>
+>
+  <CollaborationCountdown slot="top" appIcon={appIcon} deadline="2027-01-01T00:00:00" />
+</AppLanding>
