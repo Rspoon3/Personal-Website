@@ -45,7 +45,7 @@ While the streaming was neat, it still felt a bit out of place so I went with Th
 
 ## While I was in there
 
-My favorite part is how coherent the whole thing feels now. You can go from the [homepage](/) to [a post about my watch](/blog/vortex-watchos-fireworks/) and then over to [Sync Stairs](/sync-stairs/) and it still feels like you’re on the same website. I can give [Photo Ranker](/photo-ranker/) its own colors and screenshots without having to design another website for it.
+My favorite part is how coherent the whole thing feels now. You can go from the [homepage](/) to [a post about my watch](/blog/vortex-watchos-fireworks/) and then over to [Sync Stairs](/sync-stairs/) and it still feels like you’re on the same website. I can give [Photo Ranker](https://photoranker.net) its own colors and screenshots without having to design another website for it.
 
 ![The new Photo Ranker page with the same masthead and a pink backdrop behind the app screenshot](./images/twenty-designs-photo-ranker.png)
 
@@ -61,4 +61,4 @@ I used to feel like I had to choose between working on the website and shipping 
 
 I’m really happy to be taking this design into the new year.
 
-[^rank]: If only I’d built [an app](/photo-ranker/) for those times when I have a bunch of pictures of the same thing and can’t decide which one I like best.
+[^rank]: If only I’d built [an app](https://photoranker.net) for those times when I have a bunch of pictures of the same thing and can’t decide which one I like best.

@@ -63,7 +63,7 @@
     "title": "Photo Ranker",
     "tagline": "Find your best photos and clean up your library.",
     "icon": "/images/photo-ranker/appIcon.png",
-    "slug": "/photo-ranker",
+    "slug": "https://photoranker.net",
     "appId": "6753663295",
     "heroImage": "../images/photo-ranker/device_promo_banner.png",
     "shortDescription": "Compare photos in pairs to find your favorites, then swipe through your library to clear out the clutter.",

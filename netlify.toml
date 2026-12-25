@@ -11,6 +11,31 @@
     publish = "dist"
     node_bundler = "esbuild"
     
+# Photo Ranker has its own site now. Its offer codes page stays here until it moves.
+[[redirects]]
+    from = "/photo-ranker"
+    to = "https://photoranker.net"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/photo-ranker/"
+    to = "https://photoranker.net"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/photo-ranker/privacy"
+    to = "https://photoranker.net/privacy"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/photo-ranker/privacy/"
+    to = "https://photoranker.net/privacy"
+    status = 301
+    force = true
+
 [[redirects]]
     from = "/api/*"
     to = "/.netlify/functions/:splat"
