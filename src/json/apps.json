@@ -30,6 +30,16 @@
     "description": "Fit Card turns your Apple Health workouts into clean, shareable cards — for social media, friends, or anyone you want to show. Pick a recent workout, or a Today, This Week, This Month, or This Year summary, and Fit Card builds a card with your stats. Customize everything: gradient and mesh backgrounds, your own photos, a route map, or Apple Music album artwork; choose which metrics appear and in what order; pick any installed font and text color; and export at 1:1, 3:4, or 9:16 for Stories with an optional heart-rate graph. Finish a workout and Fit Card can send a quick notification to share it. Private by design, it reads from Apple Health only and never writes your data."
   },
   {
+    "title": "Bank Bonus",
+    "tagline": "Track every bonus from signup to payout.",
+    "icon": "/images/bank-bonus/appIcon.png",
+    "slug": "https://bankbonusapp.com",
+    "appId": "6760981983",
+    "heroImage": "../images/bank-bonus/device_promo_banner.png",
+    "shortDescription": "Track every bank account sign-up bonus from opening to payout. Paste a link or import a file and AI fills in the details, then follow each requirement and never miss a deadline.",
+    "description": "Bank Bonus is a tracker for bank account sign-up bonuses, built for anyone from first-time bonus hunters to experienced churners. Add checking, savings, money market, CD and brokerage accounts and follow each bonus from opening the account, to meeting the requirements, to getting paid. Smart Add reads a pasted link or imported file and pre-fills the institution, bonus amount, requirements and deadlines. On iOS 27 and later, an assistant that knows your accounts can check on a bonus, add accounts from links, files or photos, and update requirements, dates and reminders from the conversation. Track 11 built-in requirement types plus custom ones, log deposits and other activity against them, and let simple rules calculate your requirements deadline, expected bonus date, earliest close date and when you can sign up again. Reminders and calendar events keep you ahead of every date, tiered bonuses show which payout level you're hitting, and charts break down what you've earned. Sensitive details are protected with AES-256 encryption and biometric authentication, and everything syncs across your devices with iCloud. Track up to 3 accounts for free; Pro unlocks unlimited accounts, reminders, calendar events, photos and documents."
+  },
+  {
     "title": "Momentum",
     "tagline": "AI-powered workout feedback that matches your vibe.",
     "icon": "/images/momentum/appIcon.png",
@@ -120,16 +130,6 @@
     "description": "This app makes it effortless to enhance your screenshots by adding sleek device frames and combining multiple images into a single, polished presentation. With convenient widgets and full shortcut support, you can streamline your workflow and quickly create beautifully framed screenshots using the share extension. Additionally, the app offers the convenience of autosaving your creations directly to files or photos, ensuring your work is always accessible and ready to share."
   },
   {
-    "title": "Fetch",
-    "tagline": "America's Rewards App.",
-    "icon": "/images/fetch/AppIcon_1024.png",
-    "slug": "https://fetch.com",
-    "appId": "1182474649",
-    "heroImage": "../images/fetch/Promo_Landscape.png",
-    "shortDescription": "The easiest way to turn your everyday purchases into free rewards. Earn points on every grocery run, dining out, or shopping spree, and redeem them for gift cards, discounts, and more—just by shopping as you normally do!",
-    "description": "Fetch Rewards turns your everyday shopping into a rewarding experience by making it easy to earn points on every purchase. Whether you're snapping photos of your paper receipts or scanning eReceipts directly from your email, Fetch Rewards has you covered. Plus, with Fetch Shop, you can earn even more by shopping through the app. With no complicated rules or restrictions, you can redeem your points for gift cards, discounts, and exclusive offers. Fetch Rewards transforms your routine spending into opportunities to earn and enjoy more, all with just a few taps on your phone."
-  },
-  {
     "title": "Study Sets",
     "tagline": "Studying made simple.",
     "icon": "/images/study sets/AppIcon_512.png",
@@ -138,6 +138,17 @@
     "heroImage": "../images/study sets/device_promo_banner.png",
     "shortDescription": "The simplest app for creating and learning study cards. With three different study methods and features such as iCloud sync, OCR, music integration, and more, studying has never been easier.",
     "description": "School is hard enough. Let's make studying easier. The goal was to create an app that is easy and intuitive, while taking advantage of native iOS features, such as split screen and multi-window. By targeting iOS 14, I'm including some of Apple's latest technologies from the start, such as the sidebar on iPad and the cool new color picker. With three different ways to study (matching, flashcards, and multiple choice) and features such as picture support, OCR, offline and iCloud sync, music integration, export and importing, studying has never been easier. As a subscription app ($0.99/month or $9.99 /year), all of the features are included for free without payment. The exception to this is that as a non-paying customer you are limited to creating 50 cards. Between now and the iOS 14 release, I plan on continuing to polish the final design while listening to user feedback. I would greatly appreciate it if you could take some time to check it out. Please feel free to reach out via email or on Twitter."
+  },
+  {
+    "title": "Cinematic",
+    "tagline": "Search. Save. Simple.",
+    "slug": "/cinematic",
+    "appId": "1537142179",
+    "icon": "/images/cinematic/AppIcon_512.png",
+    "heroImage": "../images/cinematic/device_promo_banner.png",
+    "shortDescription": "Cinematic was a movie discovery app for iPhone and iPad. Browse releases, look up films and build a personal collection.",
+    "description": "I built Cinematic for iPhone and iPad and later sold it. The app brought movie discovery, search and personal collections together in one place.",
+    "sold": true
   },
   {
     "title": "EZMaxRequest",
@@ -160,17 +171,6 @@
     "description": "test"
   },
   {
-    "title": "Cinematic",
-    "tagline": "Search. Save. Simple.",
-    "slug": "/cinematic",
-    "appId": "1537142179",
-    "icon": "/images/cinematic/AppIcon_512.png",
-    "heroImage": "../images/cinematic/device_promo_banner.png",
-    "shortDescription": "Cinematic was a movie discovery app for iPhone and iPad. Browse releases, look up films and build a personal collection.",
-    "description": "I built Cinematic for iPhone and iPad and later sold it. The app brought movie discovery, search and personal collections together in one place.",
-    "sold": true
-  },
-  {
     "title": "NYAB Field Service",
     "tagline": "Easily document field visits.",
     "slug": "https://www.nyab.com",
@@ -178,16 +178,6 @@
     "icon": "../images/apple card/AppIcon_180.png",
     "heroImage": "../images/field service/device_promo_banner.png",
     "shortDescription": "A password protected, New York Air Brake mobile service record reference. Easily allows employees to document service visits and have customers sign off on service status. Additionally allows exporting of all data in CSV and JSON formats."
-  },
-  {
-    "title": "Body Insights",
-    "tagline": "See your Apple Health trends at a glance.",
-    "slug": "/body-insights",
-    "appId": "1397531585",
-    "icon": "/images/body insights/AppIcon_180.png",
-    "heroImage": "../images/body insights/light_phone_banner.png",
-    "shortDescription": "Explore your Apple Health data with charts and statistics for activity, distance, nutrition and more.",
-    "description": "Body Insights turns your Apple Health measurements into charts. Compare trends over time, choose your favorite measurements and export your data."
   },
   {
     "title": "Apple Card",
@@ -209,5 +199,25 @@
     "heroImage": "../images/math flash/device_promo_banner.png",
     "shortDescription": "Practice addition, subtraction, multiplication and division at your own pace. Pick a difficulty and check your score after each session.",
     "description": "Math Flash helps you practice mental math in short sessions. Choose an operation, set the number of problems and see how many you get right. Track achievements in Game Center or launch a session from a widget. Math Flash Plus adds mixed operations, timed challenges, targeted practice and the option to retry missed problems."
+  },
+  {
+    "title": "Body Insights",
+    "tagline": "See your Apple Health trends at a glance.",
+    "slug": "/body-insights",
+    "appId": "1397531585",
+    "icon": "/images/body insights/AppIcon_180.png",
+    "heroImage": "../images/body insights/light_phone_banner.png",
+    "shortDescription": "Explore your Apple Health data with charts and statistics for activity, distance, nutrition and more.",
+    "description": "Body Insights turns your Apple Health measurements into charts. Compare trends over time, choose your favorite measurements and export your data."
+  },
+  {
+    "title": "Fetch",
+    "tagline": "America's Rewards App.",
+    "icon": "/images/fetch/AppIcon_1024.png",
+    "slug": "https://fetch.com",
+    "appId": "1182474649",
+    "heroImage": "../images/fetch/Promo_Landscape.png",
+    "shortDescription": "The easiest way to turn your everyday purchases into free rewards. Earn points on every grocery run, dining out, or shopping spree, and redeem them for gift cards, discounts, and more—just by shopping as you normally do!",
+    "description": "Fetch Rewards turns your everyday shopping into a rewarding experience by making it easy to earn points on every purchase. Whether you're snapping photos of your paper receipts or scanning eReceipts directly from your email, Fetch Rewards has you covered. Plus, with Fetch Shop, you can earn even more by shopping through the app. With no complicated rules or restrictions, you can redeem your points for gift cards, discounts, and exclusive offers. Fetch Rewards transforms your routine spending into opportunities to earn and enjoy more, all with just a few taps on your phone."
   }
 ]

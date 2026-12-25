@@ -9,6 +9,7 @@ export const links = social.map(link => ({
 
 // Short labels for the compact directory. Keep the actual destinations in apps.json.
 const labels: Record<string, string> = {
+  "Bank Bonus": "Track bank account sign-up bonuses",
   "Nutrition Injection": "Nutrition estimates on restaurant menus",
   "Sync Stairs": "Live stats for your stair climber",
   "Fit Card": "Share your workouts as cards",
